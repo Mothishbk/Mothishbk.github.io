@@ -38,7 +38,8 @@
   --ink: #110809;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0;height:100%;overflow-x:hidden}
+html{overflow-x:clip}body{overflow-x:clip}
 body{
   font-family:var(--body);color:#fff;overflow-x:hidden;
   background:
@@ -233,7 +234,9 @@ body{
   .stats{grid-template-columns:repeat(2,1fr)}
   .nav{height:auto;flex-wrap:wrap;row-gap:10px;padding:12px var(--pad) 8px}
   .logo{width:132px}
-  .links{order:3;width:100%;justify-content:center;gap:22px}
+  .links{order:3;width:100%;justify-content:center;flex-wrap:wrap;gap:6px 16px}
+  .links button{font-size:14px;padding:6px 2px}
+  .readall{padding:6px 11px !important;white-space:nowrap}
   .talk{font-size:14px;padding:8px 13px}
   .label{font-size:calc(var(--h) * .25)}
   .depot,.hint{display:none}
