@@ -1,517 +1,667 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mothish Babu Kandaswamy — DevOps · DevSecOps · SRE</title>
-<meta name="description" content="DevOps, DevSecOps and SRE engineer. Kubernetes, Terraform, CI/CD and secure cloud delivery across AWS and Azure.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mothish Babukandaswamy — DevSecOps Portfolio</title>
+<meta name="description" content="Mothish Babukandaswamy (BK Mothish): DevSecOps and Application Security Engineer. Secure CI/CD pipelines, SAST/SCA/DAST, container and Kubernetes security, AI agents for DevSecOps. MSc Information Security, Royal Holloway.">
+<meta property="og:title" content="Mothish B.K — DevSecOps Portfolio">
+<meta property="og:description" content="Secure CI/CD pipelines, application security and AI agents for DevSecOps.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/mothish.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
 <style>
+@property --x  { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --y  { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --w  { syntax: '<length>'; inherits: true; initial-value: 200px; }
+@property --h  { syntax: '<length>'; inherits: true; initial-value: 86px; }
+@property --d  { syntax: '<length>'; inherits: true; initial-value: 80px; }
+@property --rx { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --ry { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --rz { syntax: '<angle>';  inherits: true; initial-value: 0deg; }
+@property --cx   { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --rod  { syntax: '<length>'; inherits: true; initial-value: 30px; }
+@property --span { syntax: '<length>'; inherits: true; initial-value: 220px; }
+@property --fh   { syntax: '<length>'; inherits: true; initial-value: 60px; }
+
 :root{
-  --bg:#0F1216; --surface:#161A21; --surface-2:#1C212A; --line:#262C36;
-  --blue:#2D9CFF; --blue-soft:#4DA3FF; --blue-dim:rgba(45,156,255,.12);
-  --text:#E8ECF1; --muted:#8A94A6; --amber:#FFB84D;
-  --mono:'JetBrains Mono',monospace; --sans:'Inter',system-ui,sans-serif;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
+  --ease: cubic-bezier(.55,0,.25,1);
+  --spring: cubic-bezier(.34,1.45,.55,1);
+  --pad: 48px;
+  --yellow: #ffd23f;
+  --hot: #ff3b4a;
+  --ink: #110809;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
-::selection{background:var(--blue);color:#0F1216}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-section{padding:110px 0;position:relative}
-h1,h2,h3,h4,.mono{font-family:var(--mono)}
-.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:block}
-h2.sec{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
-.sec-sub{color:var(--muted);margin-bottom:52px;max-width:620px;font-size:.98rem}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  font-family:var(--body);color:#fff;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 55% 60% at 85% 30%, rgba(200,16,46,.30), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 10% 100%, rgba(120,12,22,.35), transparent 70%),
+    linear-gradient(180deg,#110809 0%,#1a0b0c 50%,#2a0b0e 100%) fixed;
+  min-height:100vh;display:flex;flex-direction:column;
+}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(15,18,22,.82);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
-nav.scrolled{border-bottom-color:var(--line)}
-.nav-in{max-width:1080px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
-.logo{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;letter-spacing:.05em;text-decoration:none;color:var(--text)}
-.logo-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#1B6FCC);display:grid;place-items:center;font-size:.82rem;color:#080C11}
-.nav-links{display:flex;gap:26px;list-style:none}
-.nav-links a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;transition:color .2s;position:relative}
-.nav-links a::after{content:'';position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--blue);transition:width .3s}
-.nav-links a:hover{color:var(--text)} .nav-links a:hover::after{width:100%}
-@media(max-width:820px){.nav-links{display:none}}
+/* ---------- Nav ---------- */
+.nav{height:72px;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);position:relative;z-index:50}
+.logo{display:flex;align-items:center;width:168px;color:#fff;text-decoration:none}
+.logo svg{width:100%;height:auto;display:block}
+.links{display:flex;gap:30px}
+.links button{font:700 15px/1 var(--body);color:#f1dcdd;background:none;border:0;padding:8px 2px;cursor:pointer;letter-spacing:.01em}
+.links button:hover,.links button:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:6px;outline:none}
+.talk{font:700 16px/1 var(--display);color:#fff;text-decoration:none;padding:10px 16px;border:2px solid var(--hot);border-radius:999px;white-space:nowrap}
+.talk:hover,.talk:focus-visible{background:var(--hot);color:#fff;outline:none}
 
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);opacity:.5;pointer-events:none}
-.hero h1{font-size:clamp(2.2rem,6.5vw,4.1rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-bottom:16px}
-.desig{font-family:var(--mono);font-size:clamp(.8rem,2vw,1rem);color:var(--blue);letter-spacing:.14em;margin-bottom:26px}
-.intro{max-width:660px;color:var(--muted);font-size:1.02rem;margin-bottom:34px}
-.intro strong{color:var(--text);font-weight:400}
-.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
-.btn{font-family:var(--mono);font-size:.82rem;letter-spacing:.05em;padding:13px 26px;border-radius:8px;text-decoration:none;transition:.25s;display:inline-block;border:1px solid var(--line)}
-.btn-p{background:var(--blue);color:#080C11;border-color:var(--blue);font-weight:500}
-.btn-p:hover{background:var(--blue-soft);transform:translateY(-2px);box-shadow:0 8px 26px rgba(45,156,255,.32)}
-.btn-s{color:var(--text);background:transparent}
-.btn-s:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-2px)}
-.socials{display:flex;gap:12px}
-.soc{width:42px;height:42px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--muted);transition:.25s;background:var(--surface)}
-.soc:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-3px)}
-.soc svg{width:17px;height:17px}
-/* signature: status strip */
-.status{margin-top:54px;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:14px 18px;display:flex;gap:26px;flex-wrap:wrap;align-items:center;font-family:var(--mono);font-size:.72rem;color:var(--muted);max-width:660px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block;margin-right:8px;animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(45,156,255,.5)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(45,156,255,0)}}
-.status b{color:var(--text);font-weight:500}
+/* ---------- Stage ---------- */
+.stage{position:relative;flex:1 1 auto;min-height:560px;overflow:hidden;
+  background-image:
+    linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;}
+.backdrop{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);
+  font:700 clamp(90px,19vw,330px)/.85 var(--display);letter-spacing:-.04em;color:#431517;white-space:nowrap;pointer-events:none;text-shadow:0 0 60px rgba(200,16,46,.25);user-select:none;z-index:1}
+.depot{position:absolute;left:var(--pad);top:56px;z-index:2;font:700 11px/1 var(--body);letter-spacing:.22em;color:#e9c9cb;text-transform:uppercase}
+.depot b{color:var(--hot);font-weight:800}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:700;
+  font:800 11px/1 var(--body);letter-spacing:.2em;color:#fff;padding:10px 18px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 
-/* CARDS */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:.3s}
-.card:hover{border-color:rgba(45,156,255,.4);transform:translateY(-5px);box-shadow:0 14px 40px rgba(0,0,0,.4)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-@media(max-width:780px){.two{grid-template-columns:1fr}}
+/* ---------- Rail & claw ---------- */
+.rail{position:absolute;left:0;right:0;top:26px;height:16px;z-index:600;border-radius:8px;
+  background:linear-gradient(180deg,#ffffff 0%,#eef3f8 45%,#c9d3de 100%);
+  box-shadow:0 6px 16px rgba(0,0,0,.35), inset 0 1px 0 #fff}
+.rail::after{content:"";position:absolute;left:10px;right:10px;top:7px;border-top:2px dashed rgba(90,110,140,.28)}
+.claw{position:absolute;left:0;top:20px;width:0;height:0;z-index:650;transform:translateX(var(--cx));
+  transition-property:--cx,--rod,--span,--fh;transition-timing-function:var(--ease);transition-duration:0s}
+.carriage{position:absolute;left:-34px;top:0;width:68px;height:34px;border-radius:12px;
+  background:linear-gradient(180deg,#fff 0%,#f1f5f9 60%,#d5dde7 100%);box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 2px 0 #fff}
+.carriage::before,.carriage::after{content:"";position:absolute;bottom:6px;width:9px;height:9px;border-radius:50%;background:#8796a8;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
+.carriage::before{left:12px}.carriage::after{right:12px}
+.rod{position:absolute;left:-4px;top:34px;width:8px;height:var(--rod);
+  background:linear-gradient(90deg,#9aa6b4 0%,#ffffff 50%,#9aa6b4 100%);box-shadow:0 0 6px rgba(0,0,0,.25)}
+.head{position:absolute;left:-36px;top:calc(34px + var(--rod));width:72px;height:34px;border-radius:14px;
+  background:linear-gradient(180deg,#fff 0%,#eef2f7 60%,#cfd8e3 100%);box-shadow:0 8px 16px rgba(0,0,0,.35), inset 0 2px 0 #fff}
+.finger{position:absolute;top:calc(34px + var(--rod) + 22px);height:10px;width:calc(var(--span) / 2);
+  transition:transform .24s var(--spring)}
+.finger.l{left:calc(var(--span) / -2);transform-origin:right center}
+.finger.r{left:0;transform-origin:left center}
+.finger .arm{position:absolute;inset:0;border-radius:6px;background:linear-gradient(180deg,#fff,#d6dee8);box-shadow:0 4px 10px rgba(0,0,0,.35)}
+.finger .tip{position:absolute;top:0;width:10px;height:calc(var(--fh) + 12px);border-radius:6px;
+  background:linear-gradient(90deg,#d6dee8,#fff 50%,#d6dee8);box-shadow:0 6px 12px rgba(0,0,0,.35)}
+.finger.l .tip{left:0}.finger.r .tip{right:0}
+.claw.open .finger.l{transform:rotate(16deg)}
+.claw.open .finger.r{transform:rotate(-16deg)}
 
-/* ABOUT */
-.about-grid{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:start}
-@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
-.mono-avatar{aspect-ratio:1;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
-.mono-avatar::before{content:'';position:absolute;width:150%;height:150%;background:conic-gradient(from 0deg,transparent,var(--blue),transparent 40%);animation:spin 7s linear infinite;opacity:.28}
-.mono-avatar::after{content:'';position:absolute;inset:3px;border-radius:15px;background:var(--surface)}
-.mono-avatar span{position:relative;z-index:2;font-family:var(--mono);font-size:4rem;font-weight:700;background:linear-gradient(135deg,var(--blue),#7FC4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-@keyframes spin{to{transform:rotate(360deg)}}
-/* optional profile photo — drop-in replacement for the MB monogram */
-.mono-avatar img{position:relative;z-index:2;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:15px}
-.about-p{color:var(--muted);margin-bottom:28px}
-.mv{padding:22px}
-.mv h4{font-size:.74rem;letter-spacing:.18em;color:var(--blue);text-transform:uppercase;margin-bottom:10px}
-.mv p{font-size:.92rem;color:var(--muted)}
-.jump{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
-.jump a{font-family:var(--mono);font-size:.75rem;color:var(--muted);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:7px;transition:.25s}
-.jump a:hover{color:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+/* ---------- Containers ---------- */
+.pile{position:absolute;inset:0;perspective:1600px;perspective-origin:50% 40%;z-index:5}
+.ctr{position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform-style:preserve-3d;
+  transform:translate3d(calc(var(--x) - var(--w) / 2),calc(var(--y) - var(--h) / 2),0) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+  transition-property:--x,--y,--w,--h,--d,--rx,--ry,--rz;transition-timing-function:var(--ease);transition-duration:0s}
+.box{position:absolute;inset:0;transform-style:preserve-3d;transition:translate .22s var(--ease)}
+.ctr:not(.held):hover .box,.ctr:not(.held):focus-within .box{translate:0 -10px}
 
-/* EXPERIENCE */
-.exp{display:grid;grid-template-columns:190px 1fr;overflow:hidden}
-@media(max-width:780px){.exp{grid-template-columns:1fr}}
-.exp-side{background:var(--surface-2);padding:26px 22px;border-right:1px solid var(--line)}
-@media(max-width:780px){.exp-side{border-right:none;border-bottom:1px solid var(--line)}}
-.badge{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;padding:4px 10px;border-radius:5px;background:var(--blue-dim);color:var(--blue);border:1px solid rgba(45,156,255,.28);text-transform:uppercase}
-.exp-side .dur{font-family:var(--mono);font-size:.76rem;color:var(--text);margin:12px 0 4px}
-.exp-side .loc{font-size:.78rem;color:var(--muted)}
-.exp-main{padding:26px}
-.exp-main h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em;margin-bottom:4px}
-.exp-main .co{font-family:var(--mono);font-size:.84rem;color:var(--blue);margin-bottom:18px}
-.lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin:18px 0 10px}
-ul.clean{list-style:none;display:grid;gap:9px}
-ul.clean li{position:relative;padding-left:20px;font-size:.92rem;color:var(--muted)}
-ul.clean li::before{content:'';position:absolute;left:0;top:10px;width:7px;height:1px;background:var(--blue)}
-ul.win li::before{content:'▸';top:0;width:auto;height:auto;background:none;color:var(--blue);font-size:.8rem}
-ul.win li{color:var(--text);font-weight:400}
-ul.win b{color:var(--blue);font-weight:500}
+.face{position:absolute;left:0;top:0;border:1px solid var(--dk);backface-visibility:hidden;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 3px,rgba(0,0,0,.13) 3px 6px,transparent 6px 11px),
+    var(--c)}
+.f-back{width:var(--w);height:var(--h);transform:rotateY(180deg) translateZ(calc(var(--d) / 2))}
+.f-end{width:var(--d);height:var(--h);left:calc((var(--w) - var(--d)) / 2);
+  background:
+    linear-gradient(90deg,transparent calc(50% - 1px),rgba(0,0,0,.35) calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 3px,rgba(0,0,0,.16) 3px 6px,transparent 6px 11px),
+    var(--dk)}
+.f-right{transform:rotateY(90deg) translateZ(calc(var(--w) / 2))}
+.f-left{transform:rotateY(-90deg) translateZ(calc(var(--w) / 2))}
+.f-top,.f-bottom{width:var(--w);height:var(--d);top:calc((var(--h) - var(--d)) / 2)}
+.f-top{transform:rotateX(90deg) translateZ(calc(var(--h) / 2));filter:brightness(1.08)}
+.f-bottom{transform:rotateX(-90deg) translateZ(calc(var(--h) / 2));filter:brightness(.7)}
 
-/* EDU */
-.edu{padding:26px}
-.edu h3{font-size:1.05rem;margin-bottom:6px}
-.edu .inst{font-family:var(--mono);font-size:.82rem;color:var(--blue);margin-bottom:4px}
-.edu .meta{font-size:.8rem;color:var(--muted);margin-bottom:16px}
+.front{position:absolute;left:0;top:0;width:var(--w);height:var(--h);padding:0;margin:0;border:0;background:none;cursor:pointer;
+  transform-style:preserve-3d;transform:translateZ(calc(var(--d) / 2));-webkit-tap-highlight-color:transparent}
+.front:focus{outline:none}
+.door{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d;transition:transform .3s var(--ease)}
+.door.l{left:0;transform-origin:left center}
+.door.r{left:50%;transform-origin:right center}
+.door .out,.door .in{position:absolute;inset:0;backface-visibility:hidden;overflow:hidden}
+.door .out{border:1px solid var(--dk);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.13) 0 3px,rgba(0,0,0,.13) 3px 6px,transparent 6px 11px),var(--c)}
+.door.l .out{border-right:2px solid var(--dk)}
+.door.r .out{border-left:2px solid var(--dk)}
+.door .in{transform:rotateY(180deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 3px,rgba(0,0,0,.18) 3px 7px,transparent 7px 12px),var(--dk)}
+.label{position:absolute;top:calc(var(--h) * .1);width:var(--w);margin:0;
+  font:700 calc(var(--h) * .28)/.84 var(--display);color:#fff;text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap;
+  text-shadow:0 1px 0 rgba(0,0,0,.12)}
+.door.l .label{left:calc(var(--w) * .07)}
+.door.r .label{left:calc(var(--w) * .07 - var(--w) / 2)}
+.tag{position:absolute;right:9%;bottom:10%;font:800 calc(var(--h) * .085)/1 var(--body);letter-spacing:.2em;color:rgba(255,255,255,.88)}
+.front:focus-visible .door .out{box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 6px var(--hot)}
+.ctr.open .door.l{transform:rotateY(-122deg);transition:transform .5s var(--spring)}
+.ctr.open .door.r{transform:rotateY(122deg);transition:transform .5s var(--spring)}
+.ctr.open .front{pointer-events:none}
 
-/* PROJECTS */
-.proj{display:grid;grid-template-columns:200px 1fr;overflow:hidden;margin-bottom:22px}
-@media(max-width:780px){.proj{grid-template-columns:1fr}}
-.proj-side{background:linear-gradient(160deg,var(--surface-2),#12161D);padding:26px 22px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between}
-@media(max-width:780px){.proj-side{border-right:none;border-bottom:1px solid var(--line)}}
-.proj-side .n{font-family:var(--mono);font-size:2.4rem;font-weight:700;color:rgba(45,156,255,.28);line-height:1}
-.proj-side .t{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:16px}
-.proj-main{padding:26px}
-.proj-main h3{font-size:1.12rem;margin-bottom:10px;transition:letter-spacing .3s}
-.proj:hover .proj-main h3{letter-spacing:.01em;color:var(--blue)}
-.proj-main .desc{font-size:.93rem;color:var(--muted);margin-bottom:6px}
-.out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-@media(max-width:560px){.out{grid-template-columns:1fr}}
-.out div{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:11px 13px;font-size:.85rem;color:var(--muted)}
-.out b{color:var(--blue);font-family:var(--mono);font-weight:500}
-.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
-.pill{font-family:var(--mono);font-size:.7rem;padding:5px 11px;border-radius:20px;background:var(--blue-dim);color:var(--blue-soft);border:1px solid rgba(45,156,255,.2);transition:.25s}
-.pill:hover{background:rgba(45,156,255,.2);transform:translateY(-2px)}
+.interior{position:absolute;left:0;top:0;width:var(--w);height:var(--h);transform:translateZ(calc(var(--d) / 2 - 2px));
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 3px,rgba(0,0,0,.25) 3px 7px,transparent 7px 12px),#120708;
+  border:1px solid #070303;display:flex;align-items:center;justify-content:center;
+  padding:calc(var(--h) * .07) calc(var(--w) * .05);font-size:calc(var(--h) * .052)}
+.content{opacity:0;transition:opacity .3s ease;width:100%;max-width:38em;max-height:100%;overflow-y:auto;text-align:left;padding-right:.4em;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.ctr.open .content{opacity:1;transition:opacity .45s ease .3s}
+.content.scrolly{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.content.scrolly.atend{-webkit-mask-image:none;mask-image:none}
+.cue{position:absolute;right:calc(var(--w) * .04);bottom:calc(var(--h) * .05);font:800 .62em/1 var(--body);letter-spacing:.16em;color:#fff;
+  background:var(--ac);color:#120708;padding:.45em .8em;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none}
+.ctr.open .interior.has-more .cue{opacity:1}
+.ctr.open .interior.has-more.atend .cue{opacity:0}
+.kicker{font:800 .72em/1 var(--body);letter-spacing:.18em;color:var(--ac);margin:0}
+.content h2{font:700 2.05em/1.02 var(--display);letter-spacing:-.02em;margin:.28em 0 .4em;color:#fff;outline:none}
+.content h2 em{font:italic 400 1.1em/1 var(--serif);color:var(--ac);letter-spacing:0}
+.content p{margin:0;color:#eadfe0;font-size:1em;line-height:1.45}
+.content ul{list-style:none;margin:0;padding:0;display:grid;gap:.42em}
+.content li{color:#eadfe0;font-size:.95em;line-height:1.3}
+.content li b{color:#fff;font-weight:700}
+.content li .n{display:inline-block;min-width:1.9em;color:var(--ac);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:.4em}
+.chips span{font:600 .82em/1 var(--body);padding:.5em .85em;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(255,255,255,.06)}
+.mail{display:inline-block;margin-top:.8em;font:700 .95em/1 var(--body);padding:.7em 1.1em;border-radius:999px;background:var(--ac);color:#120708;text-decoration:none}
+.mail:hover,.mail:focus-visible{background:#fff;outline:none}
+.more{margin-top:.7em !important;font-size:.85em !important}
+.more a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.sub{font:800 .7em/1 var(--body);letter-spacing:.14em;color:var(--ac);margin:.9em 0 .45em !important;text-transform:uppercase}
+.sub:first-of-type{margin-top:0 !important}
+.role{margin:0 0 .15em !important;color:#fff !important;font-weight:700}
+.meta{font-size:.82em !important;color:#c9b3b5 !important;margin:0 0 .4em !important}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5em;margin-top:.9em}
+.stats div{border:1px solid rgba(255,255,255,.14);border-radius:.6em;padding:.5em .6em;background:rgba(255,255,255,.04)}
+.stats b{display:block;font:700 1.35em/1 var(--display);color:var(--ac)}
+.stats span{font-size:.72em;color:#c9b3b5;line-height:1.2;display:block;margin-top:.25em}
+.hello{display:flex;align-items:center;gap:.8em;margin:.28em 0 .5em}
+.hello h2{margin:0 !important}
+.me{width:4.4em;height:4.4em;border-radius:50%;object-fit:cover;object-position:50% 30%;border:2px solid var(--ac);flex:0 0 auto}
+.content ul.num{display:grid;gap:.55em}
+.content ul.num li{line-height:1.4}
+.proj{border-top:1px solid rgba(255,255,255,.12);padding:.8em 0 .9em}
+.proj:first-of-type{border-top:0;padding-top:.2em}
+.pcat{font:800 .66em/1 var(--body) !important;letter-spacing:.16em;color:var(--ac) !important;text-transform:uppercase;margin:0 0 .45em !important}
+.pbig{margin:.1em 0 .45em !important;color:#c9b3b5 !important;font-size:.88em !important}
+.pbig b{font:700 1.35em/1 var(--display);color:#fff;margin-right:.25em}
+.proj .chips{margin-top:.55em}
+.proj .chips span{font-size:.72em}
+.pls{display:flex;flex-wrap:wrap;gap:.4em;margin-top:.6em}
+.pl{font:700 .78em/1 var(--body);padding:.55em .9em;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none}
+.pl:hover,.pl:focus-visible{background:#fff;color:#120708;outline:none}
+.cp{font:700 .7em/1 var(--body);margin-left:.4em;padding:.3em .6em;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer}
+.lo-hidden .lo{display:none !important}
+.content ul.dots li{padding-left:.9em;position:relative}
+.content ul.dots li::before{content:"";position:absolute;left:0;top:.55em;width:.35em;height:.35em;border-radius:50%;background:var(--ac)}
 
-/* SKILLS */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
-.sk{padding:22px}
-.sk-h{display:flex;align-items:center;gap:11px;margin-bottom:15px}
-.sk-ic{width:34px;height:34px;border-radius:8px;background:var(--blue-dim);display:grid;place-items:center;color:var(--blue);transition:transform .6s}
-.sk:hover .sk-ic{transform:rotate(360deg)}
-.sk-ic svg{width:16px;height:16px}
-.sk h3{font-size:.85rem;letter-spacing:.06em;font-weight:500}
-
-/* CERTS */
-.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.cert{padding:20px;display:flex;gap:14px;align-items:flex-start}
-.cert-ic{width:38px;height:38px;border-radius:9px;background:var(--blue-dim);display:grid;place-items:center;color:var(--blue);flex-shrink:0;transition:transform .3s}
-.cert:hover .cert-ic{transform:scale(1.08)}
-.cert h3{font-size:.88rem;font-weight:500;margin-bottom:4px;line-height:1.4}
-.cert .iss{font-size:.78rem;color:var(--muted)}
-.chip{display:inline-block;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;padding:3px 8px;border-radius:4px;margin-top:8px;text-transform:uppercase}
-.chip.p{background:var(--blue-dim);color:var(--blue);border:1px solid rgba(45,156,255,.25)}
-.chip.a{background:rgba(255,184,77,.12);color:var(--amber);border:1px solid rgba(255,184,77,.3)}
-/* optional certificate image + verify link */
-.cert-img{width:100%;border-radius:9px;border:1px solid var(--line);margin-top:12px;display:block;transition:transform .4s}
-.cert:hover .cert-img{transform:scale(1.03)}
-.cert.has-img{flex-direction:column;gap:0}
-.verify{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--blue);text-decoration:none;margin-top:9px;padding:4px 9px;border:1px solid rgba(45,156,255,.3);border-radius:5px;transition:.2s}
-.verify:hover{background:var(--blue-dim);transform:translateX(3px)}
-.verify svg{width:11px;height:11px}
-
-/* STATS + ACHIEVEMENTS */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
-@media(max-width:680px){.stats{grid-template-columns:repeat(2,1fr)}}
-.stat{padding:22px;text-align:center}
-.stat .num{font-family:var(--mono);font-size:2.1rem;font-weight:700;color:var(--blue);line-height:1}
-.stat .lab{font-size:.74rem;color:var(--muted);margin-top:7px;letter-spacing:.04em}
-.ach{padding:26px;display:flex;gap:18px;align-items:flex-start}
-.ach-ic{width:52px;height:52px;border-radius:12px;background:linear-gradient(140deg,rgba(45,156,255,.22),rgba(45,156,255,.05));display:grid;place-items:center;color:var(--blue);flex-shrink:0;border:1px solid rgba(45,156,255,.22)}
-.ach-ic svg{width:24px;height:24px}
-.ach h3{font-size:1rem;margin:8px 0 3px}
-.ach .inst{font-family:var(--mono);font-size:.78rem;color:var(--blue);margin-bottom:9px}
-.ach p{font-size:.89rem;color:var(--muted)}
-/* optional achievement image */
-.ach.has-img{flex-direction:column;gap:0}
-.ach-img{width:100%;border-radius:10px;border:1px solid var(--line);margin-bottom:16px;display:block;transition:transform 6s ease-out}
-.ach:hover .ach-img{transform:scale(1.05)}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
-@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
-.form{padding:28px}
-.fg{position:relative;margin-bottom:24px}
-.fg input,.fg textarea{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);padding:10px 0;color:var(--text);font-family:var(--sans);font-size:.94rem;outline:none}
-.fg textarea{resize:vertical;min-height:96px}
-.fg label{position:absolute;left:0;top:10px;color:var(--muted);font-size:.92rem;pointer-events:none;transition:.25s}
-.fg input:focus~label,.fg input:valid~label,.fg textarea:focus~label,.fg textarea:valid~label{top:-13px;font-size:.7rem;color:var(--blue);font-family:var(--mono);letter-spacing:.08em}
-.fg .bar{position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--blue);transition:width .35s}
-.fg input:focus~.bar,.fg textarea:focus~.bar{width:100%}
-.send{position:relative;overflow:hidden;border:none;cursor:pointer;width:100%;font-family:var(--mono);font-size:.84rem;padding:14px;border-radius:8px;background:var(--blue);color:#080C11;font-weight:500;transition:.25s}
-.send:hover{background:var(--blue-soft);transform:translateY(-2px)}
-.send::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .6s}
-.send:hover::after{left:130%}
-.info{padding:28px;background:var(--surface-2)}
-.info-row{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);transition:.25s}
-.info-row:last-child{border-bottom:none}
-.info-row:hover{transform:translateX(6px)}
-.info-row:hover .ir-ic{color:var(--blue)}
-.ir-ic{width:34px;height:34px;border-radius:8px;background:var(--surface);display:grid;place-items:center;color:var(--muted);flex-shrink:0;transition:.25s}
-.ir-ic svg{width:15px;height:15px}
-.ir-l{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.ir-v{font-size:.88rem;word-break:break-all}
-
-footer{border-top:1px solid var(--line);padding:36px 0;text-align:center}
-footer .fn{font-family:var(--mono);font-weight:700;margin-bottom:6px}
-footer .tag{color:var(--muted);font-size:.88rem;margin-bottom:18px}
-footer .socials{justify-content:center}
-.copy{color:var(--muted);font-size:.76rem;margin-top:20px;font-family:var(--mono)}
-
-/* REVEAL */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
-.rv.in{opacity:1;transform:none}
-.rv-l{opacity:0;transform:translateX(-32px);transition:.75s cubic-bezier(.2,.7,.3,1)}
-.rv-l.in{opacity:1;transform:none}
-.rv-r{opacity:0;transform:translateX(32px);transition:.75s cubic-bezier(.2,.7,.3,1)}
-.rv-r.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.rv-l,.rv-r{opacity:1!important;transform:none!important}}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.readall{border:1.5px solid rgba(255,255,255,.4) !important;border-radius:999px;padding:8px 14px !important}
+.readall:hover,.readall:focus-visible{background:#fff;color:#120708 !important;text-decoration:none !important}
+.peek{position:absolute;z-index:800;width:300px;transform:translate(-50%,-100%);pointer-events:none;opacity:0;transition:opacity .18s,transform .18s;
+  background:rgba(18,7,8,.92);border:1px solid rgba(255,255,255,.18);border-left:4px solid var(--pc,#ff3b4a);border-radius:14px;padding:14px 16px;
+  box-shadow:0 18px 40px rgba(0,0,0,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.peek.on{opacity:1;transform:translate(-50%,calc(-100% - 8px))}
+.peek p{margin:0}
+.pk-k{font:800 10px/1 var(--body);letter-spacing:.2em;color:var(--pc,#ff3b4a);text-transform:uppercase}
+.pk-t{font:700 19px/1.15 var(--display);color:#fff;margin:6px 0 6px !important}
+.pk-s{font:500 13.5px/1.45 var(--body);color:#eadfe0}
+.pk-a{font:700 11px/1 var(--body);letter-spacing:.06em;color:#c9b3b5;margin-top:10px !important}
+.pk-bar{display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:7px;overflow:hidden}
+.pk-bar i{display:block;height:100%;width:0;background:var(--pc,#ff3b4a)}
+.peek.arm .pk-bar i{width:100%;transition:width var(--dwell,700ms) linear}
+.ctr.hot .box{translate:0 -12px}
+.ctr.hot .door .out{filter:brightness(1.15)}
+.qr{position:fixed;inset:0;z-index:2000;background:rgba(10,4,5,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+.qr[hidden]{display:none}
+.qr-in{max-width:880px;margin:40px auto;background:#140809;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px 30px 40px;font-size:16px}
+.qr-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:#140809;padding:12px 0;z-index:2}
+.qr-head h2{font:700 22px/1.2 var(--display);margin:0}
+.qr-head button{font:700 14px/1 var(--body);color:#fff;background:var(--hot);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.qr-toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.qr-toc a{font:600 12.5px/1 var(--body);color:#eadfe0;text-decoration:none;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 11px}
+.qr-toc a:hover{background:#fff;color:#120708}
+.qr-sec{border-top:1px solid rgba(255,255,255,.12);padding:22px 0 8px;scroll-margin-top:70px}
+.qr-sec .content{opacity:1 !important;max-height:none !important;overflow:visible !important;max-width:none;-webkit-mask-image:none !important;mask-image:none !important}
+.qr-sec .content h2{font-size:1.9em}
+@media (max-width:700px){.qr-in{margin:0;border-radius:0;padding:18px 16px 30px}.peek{display:none}}
+@media (max-width:700px){
+  :root{--pad:14px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .nav{height:auto;flex-wrap:wrap;row-gap:10px;padding:12px var(--pad) 8px}
+  .logo{width:132px}
+  .links{order:3;width:100%;justify-content:center;gap:22px}
+  .talk{font-size:14px;padding:8px 13px}
+  .label{font-size:calc(var(--h) * .25)}
+  .depot,.hint{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none !important;scroll-behavior:auto !important}
+}
 </style>
 </head>
 <body>
 
-<nav id="nav"><div class="nav-in">
-  <a href="#top" class="logo"><span class="logo-mark">MB</span> MOTHISH</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li>
-    <li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li>
-  </ul>
-</div></nav>
+<header class="nav">
+  <a class="logo" href="#" aria-label="Mothish B.K — home">
+    <svg viewBox="0 0 330 64" role="img" aria-hidden="true">
+      <text x="2" y="48" fill="#fff" font-family="Bricolage Grotesque, Segoe UI, sans-serif" font-weight="800" font-size="52" letter-spacing="-1.5">Mothish <tspan fill="#ff3b4a">B.K</tspan></text>
+    </svg>
+  </a>
+  <nav class="links" aria-label="Sections">
+    <button type="button" data-go="1">Projects</button>
+    <button type="button" data-go="3">Experience</button>
+    <button type="button" data-go="4">Skills</button>
+    <button type="button" data-go="9">Contact</button>
+    <button type="button" id="readAll" class="readall">Read all ☰</button>
+  </nav>
+  <a class="talk" href="mailto:mothishbk2000@gmail.com">Let's Talk ↗</a>
+</header>
 
-<!-- HERO -->
-<section class="hero" id="top"><div class="grid-bg"></div><div class="wrap">
-  <h1 class="rv">Mothish Babu<br>Kandaswamy</h1>
-  <div class="desig rv">DevOps · DevSecOps · SRE</div>
-  <p class="intro rv">I build and operate cloud infrastructure that teams can rely on. Over <strong>3+ years</strong> I've run Kubernetes-based production platforms across AWS and Azure, engineered CI/CD pipelines that deploy safely, and automated the operational toil out of day-to-day engineering. What sets my work apart is a security lens applied from the start SAST/IaC scanning gates, threat modelling and standards-aligned delivery backed by an <strong>NCSC-certified MSc in Information Security</strong>. Today I'm focused on secure, observable platforms for a world where software ships faster than ever.</p>
-  <div class="ctas rv">
-    <a href="#about" class="btn btn-p">Learn more about me</a>
-    <a href="#contact" class="btn btn-s">Get in touch</a>
+<main class="stage" id="stage">
+  <div class="backdrop" aria-hidden="true">PORTFOLIO</div>
+  <p class="depot">Mothish B.K's depot · <b>10 containers</b> · 2026</p>
+  <div class="rail" aria-hidden="true"></div>
+  <div class="claw open" id="claw" aria-hidden="true">
+    <div class="carriage"></div><div class="rod"></div>
+    <div class="finger l"><div class="arm"></div><div class="tip"></div></div>
+    <div class="finger r"><div class="arm"></div><div class="tip"></div></div>
+    <div class="head"></div>
   </div>
-  <div class="socials rv">
-    <a class="soc" href="https://github.com/mothishbk" target="_blank" rel="noopener" aria-label="GitHub"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
-    <a class="soc" href="https://linkedin.com/in/mothish-babukandaswamy" target="_blank" rel="noopener" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-    <a class="soc" href="mailto:mothishbk2000@gmail.com" aria-label="Email"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+  <div class="pile" id="pile"></div>
+  <div class="peek" id="peek" aria-hidden="true"><p class="pk-k"></p><p class="pk-t"></p><p class="pk-s"></p><p class="pk-a">Click, or keep hovering to open<span class="pk-bar"><i></i></span></p></div>
+  <div class="hint" aria-hidden="true">HOVER TO PREVIEW · CLICK OR HOLD TO OPEN</div>
+</main>
+<div class="qr" id="qr" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
+  <div class="qr-in">
+    <div class="qr-head"><h2 id="qrTitle">Mothish Babukandaswamy · DevSecOps Engineer</h2><button type="button" id="qrClose" aria-label="Close the full profile">Close ✕</button></div>
+    <nav class="qr-toc" id="qrToc" aria-label="Profile sections"></nav>
+    <div id="qrBody"></div>
   </div>
-  <div class="status rv"><span><span class="dot"></span>Chennai, India · <b>Open to relocation</b></span><span>uptime target <b>99.9%</b></span><span>MTTR <b>−60%</b></span><span>deploy success <b>99%+</b></span></div>
-</div></section>
-
-<!-- ABOUT -->
-<section id="about"><div class="wrap">
-  <span class="eyebrow rv">01 — About</span><h2 class="sec rv">Reliability, with security built in</h2>
-  <div class="about-grid">
-    <!-- PROFILE PHOTO: to use one, delete the <span> below and uncomment the <img> line.
-         Put the file in an "images" folder next to index.html. -->
-    <div class="mono-avatar rv-l">
-     <img src="Mothish-linkedin.jpg" alt="Mothish Babu Kandaswamy"> --></div>
-    <div>
-      <p class="about-p rv">I'm a DevOps and DevSecOps engineer who enjoys the part of the job most people avoid the pipelines, the alerts at 2am, and the quiet work that keeps production stable. At LTIMindtree I operated 10+ microservices on AWS EKS, provisioned infrastructure as code with Terraform and Ansible, and built CI/CD pipelines that held a 99%+ deployment success rate across two consecutive quarters. I work day-to-day with Kubernetes, Helm, Argo CD, GitHub Actions, Jenkins, Datadog, Prometheus and Grafana, and I automate anything that repeats. My MSc in Information Security at Royal Holloway shaped how I approach infrastructure: security isn't a review at the end, it's a property you build in. That combination reliability engineering with genuine security depth, including AI and data-protection governance  is what I bring to a team.</p>
-      <div class="two">
-        <div class="card mv rv-r"><h4>Mission</h4><p>To make security a built-in property of delivery rather than a final checkpoint  embedding it into every pipeline, environment and release.</p></div>
-        <div class="card mv rv-r" style="transition-delay:.15s"><h4>Vision</h4><p>A future where AI accelerates how software is built, and the infrastructure beneath it is secure, observable and resilient by default.</p></div>
-      </div>
-      <div class="jump rv">
-        <a href="#experience">Experience</a><a href="#education">Education</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<!-- EXPERIENCE -->
-<section id="experience"><div class="wrap">
-  <span class="eyebrow rv">02 — Experience</span><h2 class="sec rv">Where I've done the work</h2>
-  <p class="sec-sub rv">Production platforms, incident response and the automation that keeps both manageable.</p>
-
-  <div class="card exp rv-l" style="margin-bottom:22px">
-    <div class="exp-side"><span class="badge">Full-time</span><div class="dur">Aug 2021 – Aug 2023</div><div class="loc">Chennai, India</div></div>
-    <div class="exp-main">
-      <h3>Software Engineer — DevOps / L2 Product Support</h3><div class="co">LTIMindtree</div>
-      <div class="lbl">Key responsibilities</div>
-      <ul class="clean">
-        <li>Operated 10+ microservices on AWS EKS with Docker and Helm — tuning resource quotas, governing pod lifecycle and preventing resource-contention failures.</li>
-        <li>Provisioned AWS infrastructure and EKS clusters as code using Terraform and Ansible across Dev, UAT and Prod.</li>
-        <li>Built and maintained Jenkins and GitHub Actions CI/CD pipelines with deployment gates and automated rollback for 5+ teams.</li>
-        <li>Led P1–P3 incident response and root-cause analysis using Datadog, Prometheus, Grafana and Splunk, authoring runbooks for critical services.</li>
-      </ul>
-      <div class="lbl">Key achievements</div>
-      <ul class="clean win">
-        <li>Sustained <b>99%+ deployment success</b> across two consecutive quarters and cut mean time to resolution by <b>~60%</b> recognised with the A-TEAM and MASTERMIND awards.</li>
-        <li>Automated <b>15+</b> health-check and operational routines, eliminating <b>~20 hours/week</b> of manual effort and reducing configuration drift to near-zero.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="card exp rv-r">
-    <div class="exp-side"><span class="badge">Full-time</span><div class="dur">Feb 2025 – Apr 2026</div><div class="loc">London, UK</div></div>
-    <div class="exp-main">
-      <h3>OPS Assistant — Risk &amp; Compliance</h3><div class="co">Lampton Leisure · Hounslow Council</div>
-      <div class="lbl">Key responsibilities</div>
-      <ul class="clean">
-        <li>Acted as a front-line risk owner, ensuring adherence to defined safety and regulatory standards.</li>
-        <li>Conducted structured inspections and audits, detecting and reporting faults early.</li>
-        <li>Managed incident escalation workflows in a high-footfall, multi-stakeholder environment.</li>
-        <li>Maintained governance and audit documentation using Power BI and Microsoft 365 and complied with GDPR protection.</li>
-      </ul>
-      <div class="lbl">Key achievements</div>
-      <ul class="clean win">
-        <li>Maintained regulatory compliance across a public-sector facility, <b>reducing operational disruption</b> through early fault detection.</li>
-        <li>Produced <b>audit-ready reporting</b> evidencing standards adherence for internal and external review.</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<!-- EDUCATION -->
-<section id="education"><div class="wrap">
-  <span class="eyebrow rv">03 — Education</span><h2 class="sec rv">Foundations</h2>
-  <div class="two">
-    <div class="card edu rv-l">
-      <h3>MSc Information Security</h3><div class="inst">Royal Holloway, University of London</div>
-      <div class="meta">Sep 2023 – Dec 2024 · Full-time · Grade 2:1 · NCSC-certified</div>
-      <ul class="clean">
-        <li>Thesis: Analysed APT campaigns in the financial sector (Lazarus, FIN7, Cobalt) using MITRE ATT&amp;CK, producing attack-flow maps and mitigation playbooks.</li>
-        <li>Specialised in secure systems, threat modelling, network security and security management aligned to ISO/IEC 27001.</li>
-        <li>One of the UK's NCSC-recognised Information-security master's programmes.</li>
-      </ul>
-    </div>
-    <div class="card edu rv-r">
-      <h3>BE Computer Science Engineering</h3><div class="inst">St. Joseph's Institute of Technology · Anna University</div>
-      <div class="meta">Aug 2017 – Apr 2021 · Full-time · Grade 2:1</div>
-      <ul class="clean">
-        <li>Core computer-science foundations: operating systems, networks, databases and distributed systems.</li>
-        <li>Full-stack and systems programming across Java, Python and C.</li>
-        <li>Final-year work in applied computer vision and embedded prototyping.</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<!-- PROJECTS -->
-<section id="projects"><div class="wrap">
-  <span class="eyebrow rv">04 — Projects</span><h2 class="sec rv">Things I've built</h2>
-  <p class="sec-sub rv">Pipelines, assessments and automation — each one shipped to solve a real operational problem.</p>
-
-  <div class="card proj rv-l">
-    <div class="proj-side"><div class="n">01</div><div class="t">DevSecOps<br>Platform Engineering<br><br>2024–2025</div></div>
-    <div class="proj-main">
-      <h3>Secure CI/CD &amp; GitOps Delivery Pipeline</h3>
-      <p class="desc">A security-hardened, GitOps-driven delivery pipeline that blocks unsafe code before it reaches an environment. Security scanning runs as a mandatory merge gate, and Kubernetes releases stay rollback-ready with full audit trails.</p>
-      <div class="out">
-        <div>Vulnerable images reaching staging reduced to <b>zero</b></div>
-        <div>Deployment lead time cut by <b>40%</b></div>
-        <div>Manual pre-deploy security review <b>eliminated</b></div>
-        <div>Auditable, health-check-triggered <b>auto-rollback</b></div>
-      </div>
-      <div class="pills"><span class="pill">GitHub Actions</span><span class="pill">Argo CD</span><span class="pill">Helm</span><span class="pill">Terraform</span><span class="pill">Kubernetes (EKS)</span><span class="pill">Trivy</span><span class="pill">Checkov</span><span class="pill">Docker</span></div>
-    </div>
-  </div>
-
-  <div class="card proj rv-r">
-    <div class="proj-side"><div class="n">02</div><div class="t">Application Security<br>Secure SDLC<br><br>2024</div></div>
-    <div class="proj-main">
-      <h3>Payment Gateway Threat Modelling &amp; Vulnerability Assessment</h3>
-      <p class="desc">A shift-left security assessment of a payment gateway before deployment mapping trust boundaries and data flows to find weaknesses while they were still cheap to fix.</p>
-      <div class="out">
-        <div><b>12+ vulnerabilities</b> identified across auth and data-transit boundaries</div>
-        <div>Findings mapped to <b>MITRE ATT&amp;CK</b> techniques</div>
-        <div>Remediation tickets <b>validated before release</b></div>
-        <div>Misconfigurations resolved across <b>3 integration points</b></div>
-      </div>
-      <div class="pills"><span class="pill">STRIDE</span><span class="pill">OWASP Threat Dragon</span><span class="pill">MITRE ATT&amp;CK</span><span class="pill">Secure SDLC</span></div>
-    </div>
-  </div>
-
-  <div class="card proj rv-l">
-    <div class="proj-side"><div class="n">03</div><div class="t">SRE<br>Reliability Automation<br><br>2022–2023</div></div>
-    <div class="proj-main">
-      <h3>Automated Incident Detection &amp; RCA Framework</h3>
-      <p class="desc">An automated triage framework that turns an alert into a structured root-cause report before an engineer even opens a terminal, correlating signals across services to surface cascading failures.</p>
-      <div class="out">
-        <div>Structured RCA reports within <b>2 minutes</b> of an alert</div>
-        <div><b>~45 minutes</b> of manual log collection removed per P1</div>
-        <div>Mean time to detection reduced by <b>40%</b></div>
-        <div>Root causes surfaced <b>before first escalation</b></div>
-      </div>
-      <div class="pills"><span class="pill">Python</span><span class="pill">Bash</span><span class="pill">Datadog</span><span class="pill">Prometheus</span><span class="pill">Kubernetes</span><span class="pill">Grafana</span></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- SKILLS -->
-<section id="skills"><div class="wrap">
-  <span class="eyebrow rv">05 — Skills</span><h2 class="sec rv">The toolkit</h2>
-  <p class="sec-sub rv">What I reach for day to day, grouped by where it sits in the stack.</p>
-  <div class="skills" id="skillGrid"></div>
-</div></section>
-
-<!-- CERTIFICATIONS -->
-<section id="certifications"><div class="wrap">
-  <span class="eyebrow rv">06 — Certifications</span><h2 class="sec rv">Credentials</h2>
-  <div class="certs" id="certGrid"></div>
-</div></section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements"><div class="wrap">
-  <span class="eyebrow rv">07 — Recognition</span><h2 class="sec rv">Achievements &amp; Recognition</h2>
-  <p class="sec-sub rv">Recognition earned for automation, reliability and secure delivery in production environments.</p>
-  <div class="stats">
-    <div class="card stat rv"><div class="num" data-c="3" data-s="+">0</div><div class="lab">Years Experience</div></div>
-    <div class="card stat rv"><div class="num" data-c="6" data-s="+">0</div><div class="lab">Certifications</div></div>
-    <div class="card stat rv"><div class="num" data-c="3" data-s="">0</div><div class="lab">Projects</div></div>
-    <div class="card stat rv"><div class="num" data-c="2" data-s="">0</div><div class="lab">Awards</div></div>
-  </div>
- <div class="two">
-    <div class="card ach has-img rv-l">
-       <img class="ach-img" src="master.png" alt="MASTERMIND Award" loading="lazy">
-      <div><span class="badge">Professional · 2023</span><h3>MASTERMIND Award</h3><div class="inst">LTIMindtree</div><p>Awarded for automation work and priority-incident resolution automating 15+ operational routines and driving a significant reduction in incident response time across production platforms.</p></div>
-    </div>
-    <div class="card ach has-img rv-r">
-      <img class="ach-img" src="a-team.png" alt="A-TEAM Award" loading="lazy">
-      <div><span class="badge">Professional · 2022</span><h3>A-TEAM Award</h3><div class="inst">LTIMindtree</div><p>Awarded for fine-tuning automation tooling and sustaining operational success rates above 99% including a promotion validation tool maintained at 99%+ reliability.</p></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- CONTACT -->
-<section id="contact"><div class="wrap">
-  <span class="eyebrow rv">08 — Contact</span><h2 class="sec rv">Let's build something reliable</h2>
-  <p class="sec-sub rv">Open to DevOps, DevSecOps, SRE and platform roles in Chennai, remote, or relocating.</p>
-  <div class="contact-grid">
-    <form class="card form rv-l" id="cform">
-      <div class="fg"><input type="text" id="n" required><label for="n">Full name</label><span class="bar"></span></div>
-      <div class="fg"><input type="email" id="e" required><label for="e">Email address</label><span class="bar"></span></div>
-      <div class="fg"><input type="text" id="s" required><label for="s">Subject</label><span class="bar"></span></div>
-      <div class="fg"><textarea id="m" required></textarea><label for="m">Message</label><span class="bar"></span></div>
-      <button type="submit" class="send">Send message</button>
-    </form>
-    <div class="card info rv-r">
-      <a class="info-row" href="mailto:mothishbk2000@gmail.com">
-        <span class="ir-ic"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-        <span><span class="ir-l">Email</span><br><span class="ir-v">mothishbk2000@gmail.com</span></span></a>
-      <a class="info-row" href="https://linkedin.com/in/mothish-babukandaswamy" target="_blank" rel="noopener">
-        <span class="ir-ic"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
-        <span><span class="ir-l">LinkedIn</span><br><span class="ir-v">in/mothish-babukandaswamy</span></span></a>
-      <a class="info-row" href="https://github.com/mothishbk" target="_blank" rel="noopener">
-        <span class="ir-ic"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></span>
-        <span><span class="ir-l">GitHub</span><br><span class="ir-v">github.com/mothishbk</span></span></a>
-      <div class="info-row" style="cursor:default">
-        <span class="ir-ic"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <span><span class="ir-l">Location</span><br><span class="ir-v">Chennai, India · Open to relocation</span></span></div>
-    </div>
-  </div>
-</div></section>
-
-<footer><div class="wrap">
-  <div class="fn">MOTHISH BABU KANDASWAMY</div>
-  <div class="tag">Cloud reliability, with security built in.</div>
-  <div class="socials">
-    <a class="soc" href="https://github.com/mothishbk" target="_blank" rel="noopener" aria-label="GitHub"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
-    <a class="soc" href="https://linkedin.com/in/mothish-babukandaswamy" target="_blank" rel="noopener" aria-label="LinkedIn"><svg fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-    <a class="soc" href="mailto:mothishbk2000@gmail.com" aria-label="Email"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
-  </div>
-  <div class="copy">© <span id="yr"></span> · Built and deployed by hand.</div>
-</div></footer>
+</div>
 
 <script>
-const ICON={cloud:'<path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>',box:'<path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>',flow:'<line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 01-9 9"/>',eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',code:'<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',cpu:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>'};
-const SKILLS=[
- ['Cloud & Infrastructure','cloud',['AWS (EC2, EKS, S3)','IAM','VPC','ALB','CloudWatch','ECR','Microsoft Azure','Linux / Unix Admin','High Availability','Multi-Cloud']],
- ['Containers & Orchestration','box',['Kubernetes (EKS)','Docker','Docker Compose','Helm','Argo CD (GitOps)','Pod Lifecycle','Resource Quotas']],
- ['CI/CD & Infrastructure as Code','flow',['GitHub Actions','GitLab CI','Jenkins','Terraform','Ansible','Maven','Automated Rollback','Configuration Management']],
- ['Observability & Reliability','eye',['Datadog','Prometheus','Grafana','Splunk','New Relic','CloudWatch','SLI / SLO','Incident Response (P1–P3)','RCA','Runbooks']],
- ['Security & DevSecOps','shield',['SAST / DAST','Trivy','Checkov','OWASP ZAP','Burp Suite','STRIDE','MITRE ATT&CK','Shift-Left / Secure SDLC','IAM Least-Privilege','ISO/IEC 27001']],
- ['Programming & Data','code',['Python (Flask, Pandas)','Bash / Shell','Java (Spring Boot)','Node.js','SQL / MySQL / Oracle','REST APIs','YAML','Kafka']],
- ['AI Security & Governance','cpu',['AI / MLOps Security','LLM Security','Federated Learning (concepts)','Differential Privacy','GDPR']]
-];
-document.getElementById('skillGrid').innerHTML=SKILLS.map(([t,i,p])=>
-`<div class="card sk rv"><div class="sk-h"><span class="sk-ic"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${ICON[i]}</svg></span><h3>${t}</h3></div><div class="pills">${p.map(x=>`<span class="pill">${x}</span>`).join('')}</div></div>`).join('');
+(function(){
+  /* ---------- shared content (same as the portrait version) ---------- */
+  const SERVICES = [
+    ['Secure CI/CD Pipelines','Security that runs on every push, not once a quarter. Shift-left pipelines in GitHub Actions and Jenkins where every push runs secret scanning, SAST, SCA, IaC checks, image scanning and signing, with security gates, approval gates and automated rollback.'],
+    ['Application Security Testing','Find the bug in the pull request, not in production. SAST, SCA and DAST wired into the pipeline with SonarQube, CodeQL, OWASP Dependency-Check, Trivy, OWASP ZAP and Burp Suite, plus secure code review for Java and Python against the OWASP Top 10.'],
+    ['Container &amp; Kubernetes Security','The image is the truth about what you ship. Multi-stage, non-root and distroless images, Dockerfile linting with Hadolint, image scanning with Trivy and Dockle, and Kubernetes (EKS) with RBAC, secrets and policy checks.'],
+    ['Infrastructure as Code &amp; Cloud Security','Misconfigurations fail the build before the cloud ever sees them. Terraform and Ansible scanned with Checkov before anything is provisioned; AWS and Azure secured with IAM least privilege, KMS, Secrets Manager, GuardDuty and CIS-benchmark checks with Prowler.'],
+    ['Software Supply Chain Security','Know what is inside, prove where it came from. SPDX SBOMs, keyless image signing with Cosign, Dependabot, SARIF results in the GitHub Security tab, and trusted registries (GHCR, Amazon ECR, JFrog Artifactory).'],
+    ['Secrets &amp; Identity','Zero long-lived keys in CI. Secret scanning with Gitleaks and Trivy, and no stored cloud keys: GitHub Actions OIDC with HashiCorp Vault issues short-lived AWS credentials for each run.'],
+    ['Vulnerability Management','Fix what attackers actually exploit first, not just the highest score. CVE and CVSS v4.0 triage, risk-based prioritisation with CISA KEV and EPSS, findings registers, remediation plans and tracking through to closure.'],
+    ['AI Agents for DevSecOps','AI that does the legwork while a human makes the call. Read-only AI agents built with Google ADK and Gemini that rank scanner findings and investigate failing Kubernetes pods, guarded against the OWASP LLM Top 10 with a person making the final call.'],
+  ];
+  const GH = 'https://github.com/mothishbk/';
+  const PROJECTS = [
+    { cat:'DevSecOps · Series part 1', name:'Java CI Pipelines: Security on Every Push', g:'g1', big:'2 apps', bigs:'Maven (Boardgame) and Gradle (vulnerable-java-application) secured in GitHub Actions',
+      tools:['GitHub Actions','Gitleaks','Trivy fs','OWASP Dependency-Check','SonarQube on AWS EC2','CodeQL','JaCoCo','SBOM','Dependabot','SARIF'],
+      text:'Built shift-left security pipelines for two Spring Boot apps. Every push scans for secrets, vulnerable dependencies and insecure code before the build, and every scanner writes SARIF into the GitHub Security tab plus a downloadable report.',
+      pts:['Self-hosted SonarQube server on AWS EC2 with coverage from JaCoCo','Fixed broken YAML, Gitleaks history depth and report uploads so evidence is kept even when a scan fails','A passed quality gate still missed Critical command injection and SSRF that CodeQL caught'],
+      flow:['Checkout','Secrets','Build + test','SCA','SAST','Reports'],
+      links:[['GitHub · Boardgame',GH+'Boardgame'],['GitHub · Gradle app',GH+'vulnerable-java-application']] },
+    { cat:'DevSecOps · Series part 2', name:'Containerized Pipelines: Scan What You Ship', g:'g2', big:'82 → 9', bigs:'findings in the source scan vs the shipped image (a stale lockfile inflated the source count)',
+      tools:['Docker multi-stage','Non-root JRE images','Trivy image','SonarQube','CodeQL','CVSS v4.0','SPDX SBOM','Docker Hub','AWS EC2'],
+      text:'Took the Java pipelines to the next stage: secure containerization and image scanning. The image is scanned for CVEs before it is pushed, and findings are rated on CVSS v4.0 with a findings register and remediation plan.',
+      pts:['Multi-stage builds ship no JDK, build tools or source in the final layer','Image scan flagged Tomcat RCE (CVE-2025-24813) and other critical library issues','Report DSO-JAVA-2026-02, 40 pages, classification public'],
+      flow:['Secrets','SCA','SAST','Build image','Scan image','Push'],
+      links:[['GitHub · Boardgame',GH+'Boardgame'],['GitHub · Gradle app',GH+'vulnerable-java-application'],['Report PDF','docs/DevSecOps-Containerized-Java-Project-Report.pdf','lo']] },
+    { cat:'DevSecOps · End to end', name:'Jerney: The Green Pipeline That Hid 222 CVEs', g:'g3', big:'9 stages', bigs:'of security on every push and pull request, across frontend and backend',
+      tools:['React / Vite','Node / Express','PostgreSQL','Gitleaks','SonarQube','CodeQL','npm audit','Trivy fs + image','Hadolint','Checkov (TF + K8s)','Dockle','Cosign keyless','SPDX SBOM','GHCR','Terraform','Kubernetes (EKS)','GitOps'],
+      text:'Designed and evaluated a shift-left pipeline for Jerney, a three-tier blogging platform. Secret scanning, SAST, SCA, Dockerfile and IaC analysis, secure containerization, image scanning and artifact signing run on every change, with a GitOps hand-off to Kubernetes.',
+      pts:['222 CVEs in the images a green pipeline was about to ship: 160 in one image and 62 in the other, the difference down to a single base image','One outdated dependency carried a CVSS 10.0, and a credential was sitting inside an image','Findings rated on CVSS v4.0 with an SPDX SBOM; images signed with Cosign keyless and pushed to GHCR','32-page findings and remediation report (DSO-JERNEY-2026-03); Docker, Kubernetes and Terraform on the devops branch'],
+      flow:['Secrets','SAST','SCA','IaC','Image','Sign','GitOps'],
+      links:[['GitHub · Jerney',GH+'jerney'],['LinkedIn post','https://www.linkedin.com/posts/mothish-bk_devsecop-pipeline-report-ugcPost-7522748698267803649-6n0A/'],['Report PDF','docs/Jerney-DevSecOps-Project-Report.pdf','lo']] },
+    { cat:'AI for DevSecOps · Kubernetes proof of concept', name:'Kubernetes Agent: Give It a Pod, Get the Root Cause', g:'g4', big:'5 / 5', bigs:'on 10 generated incident cases, then a real OOMKilled pod exposed a blind spot, which I fixed',
+      tools:['Google ADK','Gemini','Kubernetes Python client','Agent CLI','kind','Docker on WSL 2','Claude Code','Antigravity CLI'],
+      text:'An AI agent that investigates a failing pod from just its name. Read-only Python tools fetch live cluster evidence and Gemini explains the root cause with a suggested fix; a person decides what to apply. Built and evaluated in three versions. Building it taught me agent design, and it became the blueprint for the AppSec Triage Agent.',
+      pts:['v1: explains a saved log. v2: collects its own evidence with get_pod_logs, get_pod_events and get_deployment_history and found a bad image tag','v3: added get_pod_status and get_nodes_info, then found OOMKilled, exit code 137 and the 128Mi limit on a MySQL pod','Least privilege by design: the agent can read the cluster but never change it'],
+      flow:['Pod name','Agent picks tools','Live evidence','Root cause','Person decides'],
+      links:[['LinkedIn post','https://www.linkedin.com/posts/mothish-bk_investigation-agent-k8-ugcPost-7523360816960634880-Cn0t/'],['Report v2 PDF','docs/Self_Investigating_Kubernetes_Agent_Report.pdf','lo'],['Report v3 PDF','docs/Evaluating_Kubernetes_AI_Agent_Report.pdf','lo']] },
+    { cat:'AI for DevSecOps · Vulnerability triage', name:'AppSec Triage Agent: Fix What Gets Exploited First', g:'g5', big:'222', bigs:'Jerney image findings ranked by real risk; 10 of 10 SAST test cases matched',
+      tools:['Google ADK','Gemini','Trivy','Checkov','CISA KEV','EPSS','OWASP LLM Top 10','Python'],
+      text:'Inspired by the Kubernetes proof of concept, I extended the Jerney pipeline with an agent that decides which fixes come first and reviews whether SAST findings look real. It combines Trivy results with KEV and EPSS, groups findings by fix and cites evidence. It only recommends; a person decides.',
+      pts:['Top fix: the frontend base image, because it holds a CVE confirmed in the CISA KEV catalog, not the highest CVSS item','Guardrails in code: read-only tools, blocked paths, secret redaction, evidence-ID validation, size and tool-call limits','Threat-modelled against OWASP LLM01, 02, 06, 09 and 10; manipulation tests passed'],
+      flow:['Scan results','KEV + EPSS','Group by fix','Evidence','Ranked plan'],
+      links:[['Report PDF','docs/AppSec_Triage_Agent_V1_Report.pdf','lo'],['GitHub · Jerney (source scans)',GH+'jerney']] },
+  ];
+  const MORE = [
+    ['art','Shift-Left Labs: Terraform, Vault OIDC &amp; Container Hardening','Started from insecure setups and hardened them step by step: Checkov and Gitleaks fail the Terraform pipeline before AWS provisions anything; GitHub Actions → OIDC → HashiCorp Vault → short-lived AWS credentials replace stored keys; containers go from root to non-root, .dockerignore, multi-stage and distroless.',['Terraform','Checkov','Gitleaks','GitHub Actions OIDC','HashiCorp Vault','AWS','Docker','Distroless'],[['Read the article','https://www.linkedin.com/pulse/stop-fixing-production-start-securing-pipeline-babu-kandaswamy-ioqze']]],
+    ['lab','Cloud &amp; Image Security PoC','Container image and AWS posture checks with Dockle and Prowler against CIS benchmarks, wired into a Boardgame pipeline sample.',['Dockle','Prowler','CIS Benchmarks','AWS','Docker','GitHub Actions']],
+    ['lab','GitOps Delivery Pipeline','GitOps delivery with Argo CD and Helm to Kubernetes, provisioned with Terraform and driven from GitHub Actions, with security gates before deploy.',['Argo CD','Helm','GitHub Actions','Terraform','Kubernetes EKS']],
+    ['lab','Threat Modelling for a Payment Gateway','STRIDE threat model of a payment gateway with data-flow diagrams and mitigations in OWASP Threat Dragon, identifying 12+ risks across authentication flows, data in transit and trust boundaries, and turning them into remediation tickets: security designed in before code is written.',['STRIDE','OWASP Threat Dragon','Secure design']],
+    ['lab','API Security Testing Home Lab','Set up the crAPI and VAmPI vulnerable API applications in a self-built Kali Linux lab and tested them against the OWASP API Security Top 10 with Burp Suite and Postman: broken object-level authorisation, broken authentication and excessive data exposure.',['Kali Linux','crAPI','VAmPI','OWASP API Security Top 10','Burp Suite','Postman']],
+    ['lab','Recon &amp; Network Testing (TryHackMe)','Passive reconnaissance with Google dorking, whois, dig, Netcraft, Sublist3r, crt.sh and Wappalyzer, then scanning and service enumeration with Nmap, password attacks with Hydra and Hashcat, and traffic analysis in Wireshark on training machines.',['Nmap','Hydra','Hashcat','Wireshark','Sublist3r','crt.sh','Metasploit']],
+    ['work','Alert-Triggered RCA Evidence Tool','At LTIMindtree: a Python and Bash tool, triggered by Datadog and Prometheus alerts, that gathers CPU and memory metrics, pod logs and recent deployment history into one RCA bundle the moment a P1 fires. Saved about 45 minutes of manual log collection per P1 and cut mean time to detect by 40%.',['Python','Bash','Datadog','Prometheus','Kubernetes','RCA']],
+    ['transfer','Incident Response &amp; Security Operations','P1–P3 incidents on rotational on-call with Splunk and Datadog at LTIMindtree, plus detection labs mapping credential dumping (lsass.exe, T1003), brute-force logins and C2 activity to MITRE ATT&amp;CK in Microsoft Sentinel. Why it helps DevSecOps: I know what attackers do after a bad deploy, so I build pipelines and alerts that catch it earlier.',['Splunk','Microsoft Sentinel','KQL','MITRE ATT&amp;CK','Incident response (NIST)','Root cause analysis']],
+    ['transfer','Observability Stack for Containers','Prometheus exporters, Grafana dashboards and health-check gated CI/CD for containerized apps. Why it helps DevSecOps: security gates need signals, and the same monitoring proves a release is healthy before it is promoted.',['Prometheus','Grafana','Helm','Kubernetes','Datadog','CloudWatch']],
+    ['transfer','Flask Automation Tool','At LTIMindtree: a Flask tool with MySQL and API integrations that improved user experience and operational efficiency. Why it helps DevSecOps: I can write and read the application code my pipelines scan.',['Python','Flask','MySQL','REST APIs']],
+    ['transfer','Enabling Teams','Trained L1 support teams at LTIMindtree to resolve alerts on their own, reducing escalations. Why it helps DevSecOps: shift-left only works when developers own security, the same habit as running a security champions programme.',['Knowledge sharing','Runbooks','Security awareness']],
+    ['transfer','LLM Security &amp; Guardrail Testing','Prompt-injection and jailbreak testing against the OWASP LLM Top 10 with AI guardrails and MITRE ATLAS mapping (Certified AI Security and Risk training). Why it helps DevSecOps: AI features and agents are now part of what pipelines ship.',['OWASP LLM Top 10','MITRE ATLAS','Prompt injection','AI guardrails']],
+    ['transfer','MSc Thesis: APT Campaigns in Finance','Mapped Lazarus Group, FIN7 and Cobalt campaigns onto MITRE ATT&amp;CK with attack-flow maps and mitigation playbooks. Why it helps DevSecOps: threat-informed defence decides which controls a pipeline must enforce first.',['MITRE ATT&amp;CK','Threat intelligence','APT analysis']],
+    ['work','Release Gates &amp; Incident Automation','At LTIMindtree: approval gates and rollback checks kept releases above 99% success, and Python and Bash automation for alert triage and evidence collection cut P1 MTTR by 60%.',['Python','Bash','Change control','Rollback','Datadog','Splunk']],
+  ];
+  const SKILLS = [
+    ['CI/CD &amp; pipeline security',['GitHub Actions','Jenkins','GitLab CI','Azure DevOps','Maven','Gradle','Security gates','Approval gates','Automated rollback','Release engineering','SARIF','GitHub Security tab']],
+    ['Application security testing',['SAST','SCA','DAST','SonarQube Community Edition','CodeQL','OWASP Dependency-Check','npm audit','Dependabot','OWASP ZAP','Burp Suite','Secure code review (Java, Python)','OWASP Top 10','Secure SDLC']],
+    ['Containers &amp; Kubernetes',['Docker','Multi-stage builds','Non-root &amp; distroless images','Hadolint','Trivy image','Dockle','Kubernetes','EKS','RBAC','Kubernetes secrets','Resource quotas','Helm','Kustomize','kind']],
+    ['Infrastructure as code &amp; cloud',['Terraform (modules, remote state locking)','Checkov','Ansible','CloudFormation','AWS (EC2, EKS, ECR, S3, VPC, IAM)','CloudTrail','GuardDuty','Security Hub','KMS','Secrets Manager','Microsoft Azure','Entra ID &amp; RBAC','Prowler','CIS Benchmarks','Zero Trust']],
+    ['Supply chain, secrets &amp; identity',['SBOM (SPDX)','Cosign keyless signing','GHCR','Amazon ECR','JFrog Artifactory','Gitleaks','Trivy secret scan','HashiCorp Vault','GitHub Actions OIDC','Short-lived credentials','IAM least privilege','Access reviews']],
+    ['Web &amp; API security testing (in training)',['Burp Suite (Proxy, Repeater, Intruder)','Postman','OWASP API Security Top 10','Authentication &amp; session testing','SQL &amp; command injection','Server-side vulnerabilities','Nmap','Wireshark','Hydra']],
+    ['Vulnerability management',['CVE triage','CVSS v4.0','CISA KEV','EPSS','Risk-based prioritisation','Findings registers','Remediation tracking','Patch follow-up','Nmap']],
+    ['GitOps, monitoring &amp; response',['Argo CD','GitOps','Datadog','Splunk','Prometheus','Grafana','CloudWatch','SLIs / SLOs','Incident triage','Root cause analysis','Runbooks','On-call (P1–P3)']],
+    ['AI for DevSecOps',['Google ADK','Gemini','Agent tools &amp; evaluation','OWASP LLM Top 10','Prompt-injection defence','AI guardrails','Read-only agent design']],
+    ['Transferable: security operations',['Splunk','Microsoft Sentinel','KQL','Microsoft Defender for Endpoint','MITRE ATT&amp;CK','IOC &amp; IOA analysis','Threat hunting','Incident response (NIST lifecycle)','Forensic data collection','Escalation (L2/L3)']],
+    ['Scripting, frameworks &amp; compliance',['Python','Bash','PowerShell','YAML','Git','Java (Spring Boot)','STRIDE threat modelling','MITRE ATT&amp;CK','ISO/IEC 27001','GDPR','Linux','Windows']],
+  ];
+  const LEARN = [
+    ['Writing on LinkedIn','Article "Stop Fixing in Production: Start Securing in the Pipeline" (Feb 2026), plus project write-ups on DevSecOps pipelines and AI agents.',['LinkedIn'],[['Article','https://www.linkedin.com/pulse/stop-fixing-production-start-securing-pipeline-babu-kandaswamy-ioqze'],['All posts','https://www.linkedin.com/in/mothish-bk/recent-activity/all/']]],
+    ['DevSecOps Study Note &amp; Labs','Pipeline stages and the tools in each, a GitHub Actions security lab and Jenkins notes. Learned through the TryHackMe DevSecOps path and Abhishek Veeramalla\'s DevOps courses.',['TryHackMe','Abhishek Veeramalla'],[]],
+    ['AppSec Masterclass: SAST, SCA, DAST','Modules 0–7: sources and sinks, how SAST works, the five vulnerability families, SAST in real life, SCA and supply chain, DAST with ZAP and Burp.',['Study pack'],[]],
+    ['Docker &amp; Kubernetes Masterclass','From containers to the Kubernetes control plane: 22 real scenarios, around 115 interview questions and troubleshooting playbooks.',['Docker','Kubernetes'],[]],
+    ['Terraform Playbook','Reference playbook for infrastructure as code with Terraform.',['Terraform','IaC'],[]],
+    ['Now learning: Web Application Pentesting','Working through the TryHackMe Web Application Pentesting path: Authentication and Injection modules done, Server-Side attacks in progress. Alongside it, PortSwigger Web Security Academy labs in Burp Suite. Each flaw I test, I note the developer fix, which feeds straight back into AppSec and pipeline triage.',['TryHackMe','PortSwigger'],[]],
+    ['Web Application Security','16 vulnerability classes (SQLi, XSS, SSRF, JWT, OAuth, XXE and more) studied in depth, so the findings my pipelines raise can be triaged and explained.',['Rana Khalil Web Security Academy','PortSwigger topics'],[]],
+  ];
+  const ROLES = ['DevSecOps Engineer','Application Security Engineer (DevSecOps)','Cloud Security Engineer','Security Engineer (DevSecOps)','DevOps Engineer (security focus)','Platform Engineer (security focus)'];
+  const ROLES2 = ['Vulnerability Management Engineer','Site Reliability Engineer (security)','Cloud Infrastructure / DevOps Engineer (Kubernetes &amp; GitOps)','Observability Engineer'];
 
-/* ─────────────────────────────────────────────────────────────
-   CERTIFICATIONS  ·  [ name, issuer, icon, chip, status, image, verifyURL ]
-   • image  : "" shows the SVG icon.  "images/az900.jpg" shows the scan.
-   • verify : "" hides the button.    Any URL adds a "Verify" link.
-   Add either, both, or neither — each card falls back safely.
-   ───────────────────────────────────────────────────────────── */
-const CERTS=[
- ['Certified AI Security & Risk','Red Team Leaders','cpu','p','Certified','',''],
- ['Microsoft Azure Fundamentals (AZ-900)','Microsoft','cloud','p','Certified','',''],
- ['DevSecOps','TryHackMe','shield','p','Certified','',''],
- ['Datadog Fundamentals','Datadog','eye','p','Certified','',''],
- ['Agile Scrum Master','HRD University','flow','p','Certified','',''],
- ['(SC-200) Microsoft Security Operations Analyst Associate','Microsoft','shield','a','In Progress','','']
-];
-const VIC='<svg fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-document.getElementById('certGrid').innerHTML=CERTS.map(([n,i,ic,c,s,img,url])=>{
-  const media = img
-    ? `<img class="cert-img" src="${img}" alt="${n} certificate" loading="lazy">`
-    : `<span class="cert-ic"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${ICON[ic]}</svg></span>`;
-  const verify = url ? `<a class="verify" href="${url}" target="_blank" rel="noopener">${VIC} Verify</a>` : '';
-  const body = `<div><h3>${n}</h3><div class="iss">${i}</div><span class="chip ${c}">${s}</span>${verify}</div>`;
-  return `<div class="card cert rv${img?' has-img':''}">${img?body+media:media+body}</div>`;
-}).join('');
+  const TAGS = {work:'At work',acad:'Academic',lab:'Hands-on lab',repo:'GitHub',art:'LinkedIn article',transfer:'Transferable to DevSecOps'};
+  const lk = ([label,href,cls]) => `<a class="pl ${cls||''}" href="${href}" ${href.startsWith('http')?'target="_blank" rel="noopener"':''}>${label} ${href.startsWith('http')?'↗':'↓'}</a>`;
+  const ch = arr => '<div class="chips">'+arr.map(t=>`<span>${t}</span>`).join('')+'</div>';
 
-document.getElementById('yr').textContent=new Date().getFullYear();
-addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40));
+  const DATA0 = [
+    { c:'#c8102e', dk:'#8a0b20', ac:'#ff6476', l1:'PORT', l2:'FOLIO', tag:'MOTHISH B.K', name:'Hello',
+      html:`<p class="kicker">01 / HELLO</p>
+            <div class="hello"><img class="me" src="assets/mothish.jpg" alt="Mothish Babukandaswamy"><h2 tabindex="-1">Hi, I'm <em>Mothish</em> Babukandaswamy</h2></div>
+            <p><b style="color:#fff">DevSecOps engineer.</b> The cheapest vulnerability is the one that never ships. With 3+ years across DevOps and security and an NCSC-certified MSc from Royal Holloway, University of London, I build pipelines that scan every push, sign every image and rank what is left by real-world risk, not just CVSS.</p>
+            <div class="stats"><div><b>60%</b><span>lower P1 MTTR</span></div><div><b>99%+</b><span>release success</span></div><div><b>20+ h</b><span>saved weekly</span></div><div><b>10+</b><span>runbooks</span></div></div>
+            ${ch(['Chennai, India','Open to relocation &amp; remote','Available immediately','Shift-left security','Ex-LTIMindtree','MSc Royal Holloway','Now: TryHackMe Web Pentesting path'])}` },
+    { c:'#2e2f35', dk:'#1b1c20', ac:'#ff6b6b', l1:'WHAT', l2:'I DO', tag:'02', name:'What I do',
+      html:`<p class="kicker">02 / WHAT I DO</p><h2 tabindex="-1">What I <em>bring</em></h2>
+            <ul class="num">${SERVICES.map((x,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><b>${x[0]}</b> · ${x[1]}</li>`).join('')}</ul>` },
+    { c:'#9e1b22', dk:'#680f14', ac:'#ff7b7b', l1:'EXPE', l2:'RIENCE', tag:'03', name:'Experience',
+      html:`<p class="kicker">03 / EXPERIENCE</p><h2 tabindex="-1">Where I've <em>worked</em></h2>
+            <p class="role">Independent DevSecOps Engineer · Self-employed (pro bono)</p><p class="meta">Jan 2025 – Present · London, UK / Remote</p>
+            <ul class="dots"><li><b>UK small business</b> (food and hospitality, pro bono): DevSecOps support with SAST, SCA and DAST testing and secure code review of the web application and APIs against the OWASP Top 10; documented access-control and session-handling weaknesses with prioritised fixes, and built a platform availability dashboard</li>
+            <li>Attend <b>Black Hat Europe</b>, <b>BSides London</b> and CNCF cloud-native events</li>
+            <li>Built and documented end-to-end DevSecOps pipelines and AI security agents as public portfolio projects</li></ul>
+            <p class="role" style="margin-top:.9em !important">Lampton Leisure (London Borough of Hounslow Council) · Recreation Assistant (Operations)</p><p class="meta">Feb 2025 – Apr 2026 · London, UK</p>
+            <ul class="dots"><li>Handled customer personal data and incident records in line with <b>UK GDPR</b> and council data-protection, safeguarding and confidentiality policies</li>
+            <li>Carried out facility inspections and safety audits, and escalated incidents and risks through council procedures</li></ul>
+            <p class="role" style="margin-top:.9em !important">Software Engineer (DevOps &amp; Security) · LTIMindtree</p><p class="meta">Aug 2021 – Aug 2023 · Chennai, India</p>
+            <ul class="dots"><li>Enforced change control with <b>approval gates and rollback checks</b>: <b>99%+</b> release success by fine-tuning the Promotion Validation Tool (A-TEAM Award)</li>
+            <li>Automated alert triage and evidence collection with Python and Bash: <b>20+ hours/week</b> saved, <b>P1 MTTR down 60%</b> (MASTERMIND Award)</li>
+            <li>Applied <b>IAM least privilege</b> and reviewed permissions across Dev, UAT and Production</li>
+            <li>Reviewed and debugged <b>Java Spring Boot and Python</b> code for insecure configs, hardcoded credentials and missing input validation</li>
+            <li>Ran production apps on <b>AWS</b> and <b>Azure</b> with Splunk and Datadog monitoring, proactive dashboards, 24/7 coverage and 99.9% uptime</li>
+            <li>Handled <b>P1–P3 incidents</b> on rotational on-call: triage, investigation, RCA, documented follow-up; authored <b>10+ runbooks</b></li>
+            <li>Built a <b>Flask automation tool</b> with MySQL and API integrations, and trained <b>L1 support teams</b> to resolve alerts on their own</li>
+            <li>Built an <b>alert-triggered RCA evidence tool</b> (Python, Bash, Datadog, Prometheus): about 45 minutes saved per P1 and <b>MTTD down 40%</b></li>
+            <li>Applied <b>Kubernetes resource quotas</b> and pod lifecycle controls on EKS to prevent resource contention and OOMKilled pods</li>
+            <li>Supported vulnerability management and infrastructure reliability; contributed to a 35% availability improvement</li></ul>` },
+    { c:'#4b4f58', dk:'#30333a', ac:'#ff7f86', l1:'THE', l2:'WORK', tag:'04', name:'Projects',
+      html:`<p class="kicker">04 / PROJECTS</p><h2 tabindex="-1">The <em>work</em></h2>
+            ${PROJECTS.map((p,i)=>`<div class="proj"><p class="pcat">${String(i+1).padStart(2,'0')} · ${p.cat}</p><p class="role">${p.name}</p>
+              <p class="pbig"><b>${p.big}</b> ${p.bigs}</p><p>${p.text}</p><ul class="dots">${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
+              ${ch(p.tools)}<div class="pls">${p.links.map(lk).join('')}</div></div>`).join('')}` },
+    { c:'#e0353f', dk:'#a3212a', ac:'#ff8d93', l1:'MORE', l2:'WORK', tag:'05', name:'More work and labs',
+      html:`<p class="kicker">05 / MORE WORK, LABS &amp; TRANSFERABLE</p><h2 tabindex="-1">More <em>work</em></h2>
+            ${MORE.map(m=>`<div class="proj"><p class="pcat">${TAGS[m[0]]}</p><p class="role">${m[1]}</p><p>${m[2]}</p>${ch(m[3])}${m[4]?`<div class="pls">${m[4].map(lk).join('')}</div>`:''}</div>`).join('')}` },
+    { c:'#5e1218', dk:'#3c0a0e', ac:'#ff6f7a', l1:'SKILL', l2:'SET', tag:'06', name:'Skills',
+      html:`<p class="kicker">06 / SKILLS</p><h2 tabindex="-1">What's in the <em>box</em></h2>
+            ${SKILLS.map(x=>`<p class="sub">${x[0]}</p>${ch(x[1])}`).join('')}` },
+    { c:'#6e737c', dk:'#4a4e56', ac:'#ff8a90', l1:'CERTS', l2:'& AWARDS', tag:'07', name:'Certifications and awards',
+      html:`<p class="kicker">07 / CERTIFICATIONS &amp; AWARDS</p><h2 tabindex="-1">On the <em>record</em></h2>
+            <ul class="dots"><li><b>DevSecOps</b> learning path (TryHackMe)</li><li><b>Microsoft Certified: Azure Fundamentals</b> (AZ-900)</li><li><b>Certified AI Security and Risk</b> (Red Team Leaders)</li>
+            <li><b>Datadog Fundamentals</b></li><li><b>Agile Scrum Master</b> (HRD University)</li><li><b>Java Basic</b> (HackerRank)</li></ul>
+            <p class="sub" style="margin-top:.9em !important">Awards · LTIMindtree</p>
+            <ul class="dots"><li><b>MASTERMIND Award</b>: for automation work and active involvement in priority incidents, cutting P1 MTTR by 60%</li>
+            <li><b>A-TEAM Award</b>: for fine-tuning the Promotion Validation Tool and keeping its success rate consistently above 99%</li></ul>` },
+    { c:'#b3202a', dk:'#7a141b', ac:'#ff7f86', l1:'EDU', l2:'CATION', tag:'08', name:'Education and learning',
+      html:`<p class="kicker">08 / EDUCATION &amp; LEARNING</p><h2 tabindex="-1">Where I <em>studied</em></h2>
+            <p class="role">MSc Information Security (NCSC UK-certified)</p><p class="meta">Royal Holloway, University of London · Sep 2023 – Dec 2024</p>
+            <p>Thesis: analysing APT campaigns in the finance sector with MITRE ATT&amp;CK. Mapped Lazarus Group, FIN7 and Cobalt campaigns, highlighted shared strategies, and produced attack-flow maps and mitigation playbooks for executive and technical audiences.</p>
+            <p class="role" style="margin-top:.9em !important">BE, Computer Science and Engineering</p><p class="meta">St. Joseph's Institute of Technology, Anna University · Aug 2017 – Apr 2021</p>
+            <p class="sub" style="margin-top:1em !important">Learning &amp; writing</p>
+            ${LEARN.map(l=>`<div class="proj"><p class="role">${l[0]}</p><p>${l[1]}</p>${l[3].length?`<div class="pls">${l[3].map(lk).join('')}</div>`:''}</div>`).join('')}` },
+    { c:'#3a3b42', dk:'#232429', ac:'#ff7a82', l1:'OPEN', l2:'ROLES', tag:'09', name:'Roles I am open to',
+      html:`<p class="kicker">09 / OPEN TO</p><h2 tabindex="-1">Roles I <em>fit</em></h2>
+            ${ch(ROLES)}
+            <p class="sub" style="margin-top:.9em !important">Also open to adjacent roles</p>${ch(ROLES2)}
+            <ul class="dots" style="margin-top:.9em"><li><b>Locations:</b> Chennai, Bangalore, Dubai (UAE), London (UK), Singapore, Australia and New Zealand. Open to remote work.</li>
+            <li><b>Work authorisation:</b> authorised to work in India with no sponsorship needed; roles abroad would need visa sponsorship.</li>
+            <li><b>Availability:</b> immediate. Comfortable with on-call.</li></ul>` },
+    { c:'#1f1f23', dk:'#0d0d0f', ac:'#ff3b4a', l1:'SAY', l2:'HELLO', tag:'10', name:'Say hello',
+      html:`<p class="kicker">10 / SAY HELLO</p><h2 tabindex="-1">Let's ship <em>secure</em></h2>
+            <p>Hiring for DevSecOps, AppSec or cloud security? Or just want to talk pipelines?</p>
+            <ul class="dots contact"><li><b>Email:</b> mothishbk2000@gmail.com <button class="cp" type="button" data-copy="mothishbk2000@gmail.com">copy</button></li>
+            <li><b>Phone:</b> +91 63814 40163 <button class="cp" type="button" data-copy="+916381440163">copy</button></li>
+            <li><b>Based in:</b> Chennai, India</li></ul>
+            <div class="pls"><a class="mail" href="mailto:mothishbk2000@gmail.com">Email me ↗</a>
+            <a class="pl" href="https://www.linkedin.com/in/mothish-bk" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a class="pl" href="https://github.com/mothishbk" target="_blank" rel="noopener">GitHub ↗</a></div>` },
+  ];
+  // weight: DevSecOps work first, transferable material later
+  const pad = n => String(n).padStart(2,'0');
+  const DATA = [0,3,1,2,5,4,6,7,8,9].map(k => DATA0[k]).map((d,i) => ({...d,
+    tag: i === 0 ? d.tag : pad(i+1),
+    html: d.html.replace(/<p class="kicker">\d\d \//, `<p class="kicker">${pad(i+1)} /`)}));
+  const POS_D = [[.50,.66,-14,-22,5],[.31,.69,-12,24,10],[.12,.70,-14,28,-10],[.69,.70,-14,-24,-9],[.88,.69,-14,-26,12],
+                 [.10,.91,-16,26,14],[.30,.92,-12,-20,-8],[.50,.90,-14,22,7],[.70,.92,-16,-28,-12],[.90,.90,-12,-30,-16]];
+  const POS_M = [[.50,.62],[.18,.71],[.82,.70],[.30,.80],[.72,.80],[.12,.91],[.38,.93],[.62,.92],[.88,.90],[.50,.74]];
 
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px'});
-const mount=()=>document.querySelectorAll('.rv,.rv-l,.rv-r').forEach((el,i)=>{if(!el.style.transitionDelay)el.style.transitionDelay=(i%5)*.07+'s';io.observe(el)});
-mount();
+  const SP = .62;   // faster claw for busy readers
+  const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('stage');
+  const pile = document.getElementById('pile');
+  const claw = document.getElementById('claw');
+  const REST = 30;            // raised rod length
+  const GRIP0 = 20 + 34 + 34; // claw top + carriage + head = rod-independent offset to head bottom
 
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.num').forEach(n=>{const t=+n.dataset.c,s=n.dataset.s;let c=0;const iv=setInterval(()=>{c++;n.textContent=c+s;if(c>=t)clearInterval(iv)},260)});so.unobserve(e.target)}}),{threshold:.4});
-const st=document.querySelector('.stats');if(st)so.observe(st);
+  // ---- build containers ----
+  const C = DATA.map((d,i)=>{
+    const el = document.createElement('div');
+    el.className = 'ctr';
+    el.style.setProperty('--c', d.c); el.style.setProperty('--dk', d.dk); el.style.setProperty('--ac', d.ac);
+    const label = `<p class="label">${d.l1}<br>${d.l2}</p>`;
+    el.innerHTML = `<div class="box">
+        <div class="face f-back"></div><div class="face f-end f-left"></div><div class="face f-end f-right"></div>
+        <div class="face f-top"></div><div class="face f-bottom"></div>
+        <div class="interior" inert><div class="content">${d.html}</div><span class="cue" aria-hidden="true">SCROLL ↓</span></div>
+        <button class="front" type="button" aria-label="Open container ${i+1}: ${d.name}">
+          <span class="door l"><span class="out">${label}</span><span class="in"></span></span>
+          <span class="door r"><span class="out">${label}<span class="tag">${d.tag}</span></span><span class="in"></span></span>
+        </button></div>`;
+    el.querySelector('.front').addEventListener('click', ()=>request(i));
+    pile.appendChild(el);
+    return el;
+  });
+  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click', ()=>request(+b.dataset.go)));
+  const PEEK = {
+    'Hello':['Mothish Babukandaswamy','DevSecOps engineer · 3+ years · MSc Royal Holloway · Chennai, open to relocation &amp; remote'],
+    'Projects':['5 DevSecOps projects','222 CVEs caught before shipping · 82 → 9 image findings · Cosign-signed images · AI triage agent'],
+    'What I do':['What I bring','Secure CI/CD · AppSec testing · containers &amp; K8s · IaC &amp; cloud · supply chain · secrets · vuln management'],
+    'Experience':['Experience','Independent DevSecOps, pro bono (2025–now) · Lampton Leisure, council (2025–26) · LTIMindtree (2021–23): 60% lower P1 MTTR, 99%+ release success'],
+    'Skills':['Skill set','GitHub Actions · SonarQube · CodeQL · Trivy · Checkov · Cosign · Terraform · Kubernetes · Vault · AWS'],
+    'More work and labs':['More work &amp; labs','Shift-left labs, API security lab, GitOps, threat modelling, RCA tool, incident response and observability'],
+    'Certifications and awards':['Certifications &amp; awards','TryHackMe DevSecOps · AZ-900 · AI Security &amp; Risk · Datadog · MASTERMIND &amp; A-TEAM awards'],
+    'Education and learning':['Education &amp; learning','MSc Information Security (NCSC-certified), Royal Holloway · BE Computer Science · now: TryHackMe Web Pentesting path'],
+    'Roles I am open to':['Open to','DevSecOps, AppSec &amp; cloud security roles · India or abroad · available immediately'],
+    'Say hello':['Say hello','mothishbk2000@gmail.com · +91 63814 40163 · LinkedIn · GitHub'],
+  };
+  const peek = document.getElementById('peek'), DWELL = 700, canHover = matchMedia('(hover: hover)').matches;
+  let dwellT = null, hotI = null;
+  function showPeek(i){
+    const d = DATA[i], p = PEEK[d.name] || [d.name,''];
+    peek.style.setProperty('--pc', d.ac); peek.style.setProperty('--dwell', DWELL+'ms');
+    peek.querySelector('.pk-k').textContent = String(i+1).padStart(2,'0') + ' · ' + (i===held ? 'open now' : 'preview');
+    peek.querySelector('.pk-t').innerHTML = p[0]; peek.querySelector('.pk-s').innerHTML = p[1];
+    peek.querySelector('.pk-a').style.display = i===held ? 'none' : '';
+    const sr = stage.getBoundingClientRect(), r = C[i].getBoundingClientRect();
+    const x = Math.max(160, Math.min(sr.width-160, r.left + r.width/2 - sr.left));
+    peek.style.left = x+'px'; peek.style.top = Math.max(200, r.top - sr.top)+'px';
+    peek.classList.remove('arm'); void peek.offsetWidth; peek.classList.add('on');
+    if (i !== held) peek.classList.add('arm');
+  }
+  function hidePeek(){ peek.classList.remove('on','arm'); }
+  C.forEach((el,i)=>{
+    const f = el.querySelector('.front');
+    f.addEventListener('pointerenter', e=>{
+      if (!canHover || e.pointerType !== 'mouse') return;
+      hotI = i; el.classList.add('hot'); showPeek(i);
+      clearTimeout(dwellT);
+      if (i !== held) dwellT = setTimeout(()=>{ if (hotI === i) { hidePeek(); request(i); } }, DWELL);
+    });
+    f.addEventListener('pointerleave', ()=>{ el.classList.remove('hot'); if (hotI===i) hotI=null; clearTimeout(dwellT); hidePeek(); });
+    f.addEventListener('click', ()=>{ clearTimeout(dwellT); hidePeek(); });
+  });
+  const qr = document.getElementById('qr'), qrBody = document.getElementById('qrBody'), qrToc = document.getElementById('qrToc');
+  document.addEventListener('keydown', e=>{
+    if (!qr.hidden) { if (e.key==='Escape') closeQR(); return; }
+    if (e.key==='Escape') request(0);
+    if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
+      const cur = held==null ? 0 : held, n = DATA.length;
+      request((cur + (e.key==='ArrowRight'?1:n-1)) % n);
+    }
+  });
+  qrBody.innerHTML = DATA.map((d,i)=>`<section class="qr-sec" id="qr-${i}" style="--ac:${d.ac}"><div class="content">${d.html.replace(/tabindex="-1"/g,'')}</div></section>`).join('');
+  qrToc.innerHTML = DATA.map((d,i)=>`<a href="#qr-${i}">${(PEEK[d.name]||[d.name])[0]}</a>`).join('');
+  qrToc.addEventListener('click', e=>{ const a = e.target.closest('a'); if(!a) return; e.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({behavior:REDUCE?'auto':'smooth'}); });
+  let lastFocus = null;
+  function openQR(){ lastFocus = document.activeElement; hidePeek(); qr.hidden = false; document.body.style.overflow='hidden'; document.getElementById('qrClose').focus(); }
+  function closeQR(){ qr.hidden = true; document.body.style.overflow=''; lastFocus && lastFocus.focus(); }
+  document.getElementById('readAll').addEventListener('click', openQR);
+  document.getElementById('qrClose').addEventListener('click', closeQR);
+  qr.addEventListener('click', e=>{ if (e.target === qr) closeQR(); });
 
-document.getElementById('cform').addEventListener('submit',ev=>{
-  ev.preventDefault();
-  const g=id=>encodeURIComponent(document.getElementById(id).value);
-  location.href=`mailto:mothishbk2000@gmail.com?subject=${g('s')}&body=${encodeURIComponent('From: '+document.getElementById('n').value+' <'+document.getElementById('e').value+'>\n\n')}${g('m')}`;
-});
+
+  // ---- layout ----
+  let L = {};
+  function measure(){
+    const r = stage.getBoundingClientRect();
+    const SW = r.width, SH = r.height, phone = window.innerWidth <= 700;
+    const W = phone ? Math.min(150, SW*.34) : Math.max(180, Math.min(270, SW*.17));
+    const H = W*(phone?.6:.43), D = W*(phone?.56:.4);
+    let grow = phone ? 2.6 : 2.35;
+    grow = Math.min(grow, (SW*(phone?.88:.94))/W, (SH*.5)/H);
+    const Wb=W*grow, Hl=Math.min(Wb*(phone?.66:.5), SH*(phone?.5:.46));
+    L = {SW,SH,phone,W,H,D,Wb,Hb:H*grow,Hl,Db:D*grow};
+  }
+  function pileVars(i){
+    const p = L.phone ? POS_M[i] : POS_D[i], t = POS_D[i], k = L.phone ? .8 : 1;
+    return {x:p[0]*L.SW, y:p[1]*L.SH, rx:t[2]*k, ry:t[3]*k, rz:t[4]*k, w:L.W, h:L.H, d:L.D};
+  }
+  function liftVars(){
+    return {x:L.SW/2, y:GRIP0+REST+L.Hl/2, rx:-7, ry:L.phone?-4:-11, rz:0, w:L.Wb, h:L.Hl, d:L.Db};
+  }
+  const gripRod = v => Math.max(REST, (v.y - v.h/2) - GRIP0);
+  function setVars(el, v, dur){
+    el.style.transitionDuration = (REDUCE?0:dur*SP)+'s';
+    el.style.setProperty('--x', v.x+'px'); el.style.setProperty('--y', v.y+'px');
+    el.style.setProperty('--w', v.w+'px'); el.style.setProperty('--h', v.h+'px'); el.style.setProperty('--d', v.d+'px');
+    el.style.setProperty('--rx', v.rx+'deg'); el.style.setProperty('--ry', v.ry+'deg'); el.style.setProperty('--rz', v.rz+'deg');
+  }
+  function setClaw(o, dur){
+    claw.style.transitionDuration = (REDUCE?0:dur*SP)+'s';
+    if(o.cx!=null) claw.style.setProperty('--cx', o.cx+'px');
+    if(o.rod!=null) claw.style.setProperty('--rod', o.rod+'px');
+    if(o.span!=null) claw.style.setProperty('--span', o.span+'px');
+    if(o.fh!=null) claw.style.setProperty('--fh', o.fh+'px');
+  }
+  const clawFor = v => ({cx:v.x, span:1.06*v.w, fh:v.h*.62});
+  const baseZ = i => 10 + Math.round(pileVars(i).y);
+  const wait = ms => new Promise(r=>setTimeout(r, REDUCE?0:ms*SP));
+
+  let held = null, busy = false, queued = null;
+  function checkScroll(el){
+    const it = el.querySelector('.interior'), ct = el.querySelector('.content');
+    const more = ct.scrollHeight > ct.clientHeight + 4;
+    it.classList.toggle('has-more', more); ct.classList.toggle('scrolly', more);
+    const end = ct.scrollTop + ct.clientHeight >= ct.scrollHeight - 4;
+    it.classList.toggle('atend', end); ct.classList.toggle('atend', end);
+  }
+  C.forEach(el=>el.querySelector('.content').addEventListener('scroll', ()=>checkScroll(el), {passive:true}));
+
+  function layout(){
+    measure();
+    C.forEach((el,i)=>{
+      if(i===held){ setVars(el, liftVars(), 0); el.style.zIndex = 500; setTimeout(()=>checkScroll(el), 50); }
+      else { setVars(el, pileVars(i), 0); el.style.zIndex = baseZ(i); }
+    });
+    if(held!=null){ const v = liftVars(); setClaw({...clawFor(v), rod:REST}, 0); }
+    else if(!busy){ setClaw({cx:L.SW/2, rod:REST, span:1.06*L.W, fh:L.H*.62}, 0); }
+  }
+
+  function request(i){
+    if(busy){ queued = i; return; }
+    run(i);
+  }
+
+  async function run(i){
+    busy = true;
+    try{
+      if(held === i){
+        C[i].querySelector('.content h2').focus({preventScroll:true});
+        return;
+      }
+      claw.classList.add('open');
+      if(held != null){
+        const h = held, el = C[h];
+        el.classList.remove('open');
+        el.querySelector('.interior').inert = true;
+        await wait(450);
+        const pv = pileVars(h);
+        claw.classList.remove('open');
+        setVars(el, pv, .85);
+        setClaw({...clawFor(pv), rod:gripRod(pv)}, .85);
+        await wait(850);
+        claw.classList.add('open');
+        el.classList.remove('held');
+        el.style.zIndex = baseZ(h);
+        held = null;
+        await wait(240);
+      }
+      const el = C[i], pv = pileVars(i);
+      setClaw({...clawFor(pv), rod:REST}, .75);           // travel along the rail
+      await wait(750);
+      setClaw({rod:gripRod(pv)}, .56);                       // drop
+      await wait(560);
+      claw.classList.remove('open');                         // grip
+      await wait(240);
+      held = i; el.classList.add('held'); el.style.zIndex = 500;
+      const lv = liftVars();                                 // lift to top centre and grow
+      setVars(el, lv, .95);
+      setClaw({...clawFor(lv), rod:REST}, .95);
+      await wait(950);
+      el.classList.add('open');                              // swing doors
+      el.querySelector('.interior').inert = false;
+      checkScroll(el);
+      await wait(REDUCE?0:500);
+      el.querySelector('.content h2').focus({preventScroll:true});
+    } finally {
+      busy = false;
+      if(queued != null){ const n = queued; queued = null; if(n !== held) run(n); }
+    }
+  }
+
+  if (location.protocol !== 'file:') {
+    const first = document.querySelector('a.lo');
+    const hide = () => document.documentElement.classList.add('lo-hidden');
+    if (!first) hide(); else fetch(first.getAttribute('href'), {method:'HEAD'}).then(r => { if (!r.ok) hide(); }).catch(hide);
+  }
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'copied'; } catch { b.textContent = 'select it'; }
+    setTimeout(() => b.textContent = 'copy', 1600);
+  }));
+  let rt; window.addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(layout, 120); });
+  layout();
+  setTimeout(()=>request(0), 500);
+})();
 </script>
 </body>
 </html>
