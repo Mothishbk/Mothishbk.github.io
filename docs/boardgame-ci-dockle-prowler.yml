@@ -1,0 +1,202 @@
+name: Boardgame CI-Security (Dockle + Prowler)
+# Boardgame app: Maven / Java 17  ->  image mothishbk/vuln-java-app
+# Adds Dockle (image best-practice/CIS lint) to the docker job,
+# and Prowler (AWS cloud posture / CIS) as a separate scheduled job.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '27 2 * * *'        # nightly Prowler cloud-posture scan
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+env:
+  IMAGE_NAME: mothishbk/vuln-java-app
+  IMAGE_TAG: ${{ github.sha }}
+  # Boardgame app lives in the Boardgame-main/ subfolder of the repo.
+  APP_DIR: Boardgame-main
+
+jobs:
+
+  # ---------------- Secret scan ----------------
+  secret-scan:
+    name: Secret Scan (Gitleaks)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # ---------------- SCA / filesystem scan ----------------
+  fs-scan:
+    name: Dependency & Config Scan (Trivy fs)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trivy filesystem scan
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: fs
+          scan-ref: ${{ env.APP_DIR }}
+          scanners: vuln,secret,misconfig
+          severity: HIGH,CRITICAL
+          exit-code: 1
+          format: table
+
+  # ---------------- Build + SAST ----------------
+  build-test-sast:
+    name: Build, Test & SAST
+    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    needs: [ secret-scan, fs-scan ]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build + test (Maven)
+        working-directory: ${{ env.APP_DIR }}
+        run: mvn -B clean verify
+
+      - name: SonarQube analysis (SAST)
+        uses: sonarsource/sonarqube-scan-action@v2
+        with:
+          projectBaseDir: ${{ env.APP_DIR }}
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+      - name: SonarQube Quality Gate
+        uses: sonarsource/sonarqube-quality-gate-action@master
+        timeout-minutes: 5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+      - name: Package JAR
+        working-directory: ${{ env.APP_DIR }}
+        run: mvn -B package -DskipTests
+
+      - name: Upload JAR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-jar
+          path: ${{ env.APP_DIR }}/target/*.jar
+
+  # ---------------- Docker build + image scan (Trivy) + image lint (Dockle) + push ----------------
+  docker:
+    name: Docker Build, Scan, Lint & Push
+    runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
+    needs: build-test-sast
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get the built JAR
+        uses: actions/download-artifact@v4
+        with:
+          name: app-jar
+          path: ${{ env.APP_DIR }}/target
+
+      - name: Build image
+        working-directory: ${{ env.APP_DIR }}
+        run: docker build -t $IMAGE_NAME:$IMAGE_TAG .
+
+      # --- Trivy: WHAT vulnerable software is inside the image (CVEs) ---
+      - name: Trivy image scan (CVEs)
+        uses: aquasecurity/trivy-action@0.24.0
+        with:
+          scan-type: image
+          image-ref: ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: 1
+          format: table
+
+      # --- Dockle: IS the image built securely (CIS Docker Benchmark + best practice) ---
+      - name: Install Dockle
+        run: |
+          VER=$(curl -s https://api.github.com/repos/goodwithtech/dockle/releases/latest \
+                | grep '"tag_name":' | sed -E 's/.*"v([^"]+)".*/\1/')
+          curl -L -o dockle.deb \
+            https://github.com/goodwithtech/dockle/releases/download/v${VER}/dockle_${VER}_Linux-64bit.deb
+          sudo dpkg -i dockle.deb && rm dockle.deb
+
+      - name: Dockle image lint
+        run: |
+          # Hard-fail only on FATAL (e.g. untrusted base image, running as root, secrets in image).
+          # Drop --exit-level to WARN once the image is clean, to tighten the gate.
+          dockle --exit-code 1 --exit-level fatal \
+                 -f json -o dockle-report.json \
+                 $IMAGE_NAME:$IMAGE_TAG
+          echo "----- Dockle summary -----"
+          dockle $IMAGE_NAME:$IMAGE_TAG
+
+      - name: Upload Dockle report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dockle-report
+          path: dockle-report.json
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Push image
+        run: |
+          docker push $IMAGE_NAME:$IMAGE_TAG
+          docker tag  $IMAGE_NAME:$IMAGE_TAG $IMAGE_NAME:latest
+          docker push $IMAGE_NAME:latest
+
+  # ---------------- Prowler: AWS cloud posture (CIS) — separate, scheduled ----------------
+  prowler-cloud-posture:
+    name: Prowler AWS CIS Scan
+    runs-on: ubuntu-latest
+    # Runs on the nightly schedule (and manual dispatch) — NOT on every code push.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    permissions:
+      id-token: write      # OIDC: assume a read-only role, no long-lived keys
+      contents: read
+    steps:
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # IAM role with SecurityAudit + ViewOnlyAccess + the Prowler inline read policy,
+          # trust-policy'd to this repo's GitHub OIDC provider.
+          role-to-assume: ${{ secrets.PROWLER_AUDIT_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Install & run Prowler
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install prowler
+          prowler aws \
+            --compliance cis_2.0_aws \
+            --severity critical high \
+            -M json-ocsf html \
+            --output-directory prowler-out || true   # report-only on a schedule
+
+      - name: Upload Prowler report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prowler-report
+          path: prowler-out/
